@@ -1,0 +1,24 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1f2f4a"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Great+Vibes&family=Montserrat:wght@500;600&display=swap"><link rel="stylesheet" href="commun.css"><title>Mycardy, ma carte de fidélité</title><meta property="og:title" content="Ma carte de fidélité Mycardy"><meta property="og:description" content="Mes tampons et mes cadeaux"></head><body><main id="app"></main><script src="commun.js"></script><script src="qr.js"></script><script>
+const app=document.getElementById('app');let vu=null,minuteur,debut=Date.now(),lecture=0;
+const montrer=(...e)=>app.replaceChildren(...e.flat().filter(Boolean));
+function message(t,encore){montrer(h('h1',{},'Mycardy'),h('div',{class:'carte centre',style:'margin-top:18px'},h('p',{},t),encore&&h('div',{class:'act'},btn('Réessayer',()=>charger(),true))),pied())}
+function liste(){const l=lire('fid-cartes',[]);if(!l.length)return message("Ouvrez votre carte avec le lien ou le QR code donné par votre commerçant.");montrer(h('h1',{},'Mes cartes'),h('div',{style:'margin-top:18px'},l.map(x=>h('button',{class:'cl',onclick:()=>location.hash=x.id},h('b',{},x.nom)))),pied())}
+function dessiner({carte:c,commerce:k,wallet},horsLigne){
+  theme(k);document.title='Carte de fidélité '+k.nom;const neuf=!vu||vu.id!==c.id||c.n>vu.n;if(vu&&vu.id===c.id&&c.n>vu.n)toast('Nouveau tampon !');vu=c;
+  const perso=lire('fid-pro',null),y=scrollY;
+  montrer(perso&&h('div',{class:'alerte'},'Vous êtes connecté comme commerçant.',h('a',{class:'btn plein',href:'pro.html#'+c.id},'Ouvrir cette carte dans mon appli')),
+    enseigne(k),h('h1',{class:'sc'},'Carte de fidélité'),h('p',{class:'centre',style:'font-size:20px;font-weight:600;margin-bottom:14px;overflow-wrap:anywhere'},c.prenom),
+    h('div',{class:'carte'},tampons(c,k.motif,neuf),h('p',{class:'info'},phrase(c)),svg(QR(adresseCarte(c.id)),'qr'),h('p',{class:'petit centre'},'À montrer à chaque visite pour recevoir votre tampon')),
+    h('div',{class:'carte',style:'margin-top:14px'},h('b',{},'Vos cadeaux'),c.cadeaux.map(([a,t])=>h('div',{style:'display:flex;gap:12px;padding-top:10px;font-size:15px'},h('b',{style:'color:var(--vif);white-space:nowrap'},pl(a,'tampon')),h('span',{},t),h('span',{style:'margin-left:auto;font-size:13px'},c.offerts.includes(a)?'Déjà offert':a<=c.n?'À utiliser':'')))),
+    h('div',{class:'act'},wallet&&/Android/i.test(navigator.userAgent)&&h('button',{class:'btn wallet',onclick:async e=>{const b=e.currentTarget;b.disabled=true;try{location.href=(await api('/wallet',{id:c.id})).url}catch(x){toast(x.message)}b.disabled=false}},'Ajouter à Google Wallet'),
+      k.resa&&h('a',{class:'btn plein',href:k.resa,target:'_blank',rel:'noopener'},'Prendre rendez-vous'),h('div',{class:k.tel&&k.insta?'duo':'act',style:'margin-top:0'},k.tel&&h('a',{class:'btn',href:'tel:'+k.tel.replace(/[^\d+]/g,'')},'Appeler'),k.insta&&h('a',{class:'btn',href:k.insta,target:'_blank',rel:'noopener'},'Instagram'))),
+    h('p',{class:'petit centre'},horsLigne?'Pas de connexion : dernière version connue de votre carte.':'Votre carte se met à jour toute seule. Astuce : ajoutez cette page à l\'écran d\'accueil de votre téléphone.'),pied());scrollTo(0,y)}
+async function charger(discret){
+  const id=idCarte(location.hash);if(!id)return liste();const moi=++lecture;
+  try{const r=await api('/carte',{id});if(moi!==lecture)return;const l=lire('fid-cartes',[]).filter(x=>x.id!==id);garder('fid-cartes',[{id,nom:(r.commerce.nom+' '+r.commerce.sous).trim()},...l].slice(0,20));garder('fid-c-'+id,r);const s=JSON.stringify(r);if(discret&&s===charger.s)return;charger.s=s;dessiner(r)}
+  catch(e){if(moi!==lecture||discret)return;if(e.statut===404){garder('fid-cartes',lire('fid-cartes',[]).filter(x=>x.id!==id));try{localStorage.removeItem('fid-c-'+id)}catch{}return message("Cette carte n'existe pas ou n'existe plus.")}const g=lire('fid-c-'+id,null);charger.s='';g?dessiner(g,true):message(e.message,true)}}
+addEventListener('hashchange',()=>{vu=null;charger.s='';debut=Date.now();charger()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){debut=Date.now();charger(true)}});
+setInterval(()=>{if(!document.hidden&&vu&&Date.now()-debut<6e5)charger(true)},10000);
+charger();
+</script></body></html>
