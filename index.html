@@ -24,7 +24,7 @@ function dessiner({carte:c,commerce:k,wallet},horsLigne){
     h('p',{class:'petit centre'},horsLigne?'Pas de connexion : dernière version connue de votre carte.':'Votre carte se met à jour toute seule.'),pied());scrollTo(0,y)}
 async function charger(discret){
   const id=idCarte(location.hash);if(!id)return liste();const moi=++lecture;
-  try{const r=await api('/carte',{id});if(moi!==lecture)return;const l=lire('fid-cartes',[]).filter(x=>x.id!==id);garder('fid-cartes',[{id,nom:(r.commerce.nom+' '+r.commerce.sous).trim()},...l].slice(0,20));garder('fid-c-'+id,r);const s=JSON.stringify(r);if(discret&&s===charger.s)return;charger.s=s;dessiner(r);if((IOS||ANDROID)&&!installee()&&!lire('fid-propose',0)&&!lire('fid-pro',null))proposer(r)}
+  try{const r=await api('/carte',{id,essai:/[?&]wallet/.test(location.search)});if(moi!==lecture)return;const l=lire('fid-cartes',[]).filter(x=>x.id!==id);garder('fid-cartes',[{id,nom:(r.commerce.nom+' '+r.commerce.sous).trim()},...l].slice(0,20));garder('fid-c-'+id,r);const s=JSON.stringify(r);if(discret&&s===charger.s)return;charger.s=s;dessiner(r);if((IOS||ANDROID)&&!installee()&&!lire('fid-propose',0)&&!lire('fid-pro',null))proposer(r)}
   catch(e){if(moi!==lecture||discret)return;if(e.statut===404){garder('fid-cartes',lire('fid-cartes',[]).filter(x=>x.id!==id));try{localStorage.removeItem('fid-c-'+id)}catch{}return message("Cette carte n'existe pas ou n'existe plus.")}const g=lire('fid-c-'+id,null);charger.s='';g?dessiner(g,true):message(e.message,true)}}
 addEventListener('hashchange',()=>{vu=null;charger.s='';debut=Date.now();charger()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){debut=Date.now();charger(true)}});
