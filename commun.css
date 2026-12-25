@@ -2,7 +2,7 @@
 .elegant{--titre:Cinzel,Georgia,serif}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{background:var(--profond)}
+html{background:var(--profond);overflow-x:clip}main{overflow-x:clip}
 body{min-height:100dvh;font-family:Montserrat,system-ui,sans-serif;color:var(--texte);background:radial-gradient(120% 60% at 50% 0,color-mix(in oklab,var(--fond),#fff 10%),var(--fond) 50%,var(--profond));line-height:1.45;-webkit-text-size-adjust:100%}
 main{max-width:480px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 16px 40px}
 .titre{font-family:var(--titre);font-weight:600;color:var(--vif)}

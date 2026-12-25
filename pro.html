@@ -14,7 +14,7 @@ function connexion(m){
   montrer(h('h1',{},'Espace commerçant'),h('form',{class:'carte',style:'margin-top:18px',onsubmit:async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{const r=await api('/connexion',{code:i.value});P={jeton:r.jeton};garder('fid-pro',P);await demarrer()}catch(x){err.textContent=x.message}b.disabled=false}},h('label',{for:'code'},"Votre code d'accès"),i,h('p',{class:'petit'},'Il vous est donné par MR Digital Solutions. Vous ne le tapez qu\'une fois sur ce téléphone.'),err,h('button',{class:'btn plein',type:'submit'},'Entrer')),pied())}
 async function demarrer(){
   if(!P)return connexion();
-  try{const r=await appel('tout');K=r.commerce;L=r.cartes;theme(K);document.title='Mycardy, '+K.nom;navigator.storage?.persist?.();const id=idCarte(location.hash);if(id){history.replaceState(0,'','pro.html');return ouvrir(id)}accueil()}
+  try{const r=await appel('tout');K=r.commerce;L=r.cartes;theme(K);document.title='Mycardy, '+K.nom;navigator.storage?.persist?.();const id=idCarte(location.hash);if(id){history.replaceState(0,'','pro.html');return ouvrir(id,true)}accueil()}
   catch(e){if(e.code==='connexion')return souci(e);montrer(h('h1',{},'Espace commerçant'),h('div',{class:'carte centre',style:'margin-top:18px'},h('p',{},e.message),h('div',{class:'act'},btn('Réessayer',demarrer,true))),pied())}}
 function accueil(){
   const I=infos(),z=h('div');const remplir=()=>{const q=norm(recherche.trim()),ch=q.replace(/\D/g,'');const l=L.filter(c=>{const i=I[c.id]||{};return !q||norm(c.prenom+' '+(i.nom||'')).includes(q)||(ch.length>2&&(i.tel||'').replace(/\D/g,'').includes(ch))});
@@ -29,8 +29,8 @@ async function scanner(){
   let f;try{f=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch{return aide("L'appareil photo n'est pas autorisé pour cette page. Vous pouvez l'autoriser dans les réglages du navigateur.")}
   const v=h('video',{autoplay:true,playsinline:true,muted:true}),info=h('p',{class:'info'},'Visez le QR code de la carte');montrer(lien('Retour',accueil),v,info);flux=f;v.srcObject=f;await v.play().catch(()=>{});
   const d=new BarcodeDetector({formats:['qr_code']});
-  while(flux===f){try{for(const x of await d.detect(v)){const id=idCarte(x.rawValue);if(id&&flux===f)return ouvrir(id);info.textContent="Ce QR code n'est pas une carte de fidélité"}}catch{}await new Promise(r=>setTimeout(r,200))}}
-const ouvrir=id=>essayer(async()=>{let r;try{r=await appel('fiche',{id})}catch(e){if(flux||!app.children.length)accueil();throw e}maj(r.carte);fiche(r)});
+  while(flux===f){try{for(const x of await d.detect(v)){const id=idCarte(x.rawValue);if(id&&flux===f){navigator.vibrate?.(80);return ouvrir(id,true)}info.textContent="Ce QR code n'est pas une carte de fidélité"}}catch{}await new Promise(r=>setTimeout(r,200))}}
+const ouvrir=(id,scan)=>essayer(async()=>{let r;try{r=await appel('fiche',{id})}catch(e){if(flux||!app.children.length)accueil();throw e}maj(r.carte);fiche(r,false,false,scan)});
 function formulaire(c){
   const x=c?infos()[c.id]||{}:{},champ=(id,v,at)=>h('input',{id,autocomplete:'off',value:v||'',...at}),p=champ('p',c?.prenom,{maxlength:30}),n=champ('n',x.nom,{maxlength:40}),t=champ('t',x.tel,{type:'tel',maxlength:20}),err=h('p',{class:'err',role:'alert'});
   montrer(lien('Retour',()=>c?ouvrir(c.id):accueil()),h('form',{class:'carte',onsubmit:async e=>{e.preventDefault();const pr=p.value.trim(),te=t.value.trim(),b=e.submitter;if(!pr){err.textContent='Indiquez le prénom.';return p.focus()}if(te&&!telWa(te)){err.textContent='Ce numéro ne semble pas complet.';return t.focus()}
@@ -40,11 +40,11 @@ function formulaire(c){
 async function action(c,b,dit){
   const op=crypto.randomUUID(),go=x=>appel('action',{id:c.id,op,...b,...x});
   await essayer(async()=>{let r;try{try{r=await go()}catch(e){if(e.code!=='reseau')throw e;r=await go()}}catch(e){if(e.code==='deja'){if(!confirm(e.message+' En ajouter un autre ?'))return;r=await go({force:true})}else{if(e.code==='change')await ouvrir(c.id);throw e}}maj(r.carte);fiche(r,b.type==='tampon');toast(dit)})}
-function fiche({carte:c,histo},neuf,creee){
+function fiche({carte:c,histo},neuf,creee,scan){
   const i=infos()[c.id]||{},g=aRemettre(c),url=adresseCarte(c.id),zone=h('div',{hidden:!creee},svg(QR(url),'qr'),h('p',{class:'petit centre'},'La personne vise ce QR code avec son téléphone pour garder sa carte'));
   const msg='Bonjour '+c.prenom+', voici votre carte de fidélité '+(K.nom+' '+K.sous).trim()+' :\n'+url+'\n\nGardez ce lien : vos tampons s\'y ajoutent tout seuls après chaque visite.';
-  montrer(lien('Toutes les cartes',accueil),h('div',{class:'carte'},h('h2',{class:'titre'},(c.prenom+' '+(i.nom||'')).trim()),tampons(c,K.motif,neuf),h('p',{class:'info'},g.length?'Cadeau à offrir : '+g.map(x=>x[1]).join(' et '):c.n+' sur '+c.total+'. Prochain cadeau : '+(prochain(c)?.[1]||'')),K.regle&&h('p',{class:'petit centre'},K.regle),zone),
-    h('div',{class:'act'},c.n<c.total&&btn('Ajouter un tampon',()=>action(c,{type:'tampon'},'Tampon ajouté'),true),g.map(x=>btn('Offrir : '+x[1],()=>confirm('Offrir maintenant : '+x[1]+' ?')&&action(c,{type:'cadeau',palier:x[0]},'Cadeau offert'),c.n>=c.total)),
+  montrer(lien('Toutes les cartes',accueil),scan&&h('div',{class:'alerte',role:'status'},h('b',{},'Carte de '+c.prenom+' reconnue. '),c.n<c.total?'Le tampon n\'est pas encore ajouté : touchez le bouton ci-dessous.':'La carte est pleine : le cadeau est à offrir.',c.n<c.total&&btn('Ajouter un tampon',()=>action(c,{type:'tampon'},'Tampon ajouté'),true)),h('div',{class:'carte'},h('h2',{class:'titre'},(c.prenom+' '+(i.nom||'')).trim()),tampons(c,K.motif,neuf),h('p',{class:'info'},g.length?'Cadeau à offrir : '+g.map(x=>x[1]).join(' et '):c.n+' sur '+c.total+'. Prochain cadeau : '+(prochain(c)?.[1]||'')),K.regle&&h('p',{class:'petit centre'},K.regle),zone),
+    h('div',{class:'act'},c.n<c.total&&!scan&&btn('Ajouter un tampon',()=>action(c,{type:'tampon'},'Tampon ajouté'),true),g.map(x=>btn('Offrir : '+x[1],()=>confirm('Offrir maintenant : '+x[1]+' ?')&&action(c,{type:'cadeau',palier:x[0]},'Cadeau offert'),c.n>=c.total)),
       !creee&&btn('Montrer le QR code de la carte',()=>{zone.hidden=!zone.hidden}),h('a',{class:'btn',target:'_blank',rel:'noopener',href:'https://wa.me/'+telWa(i.tel||'')+'?text='+encodeURIComponent(msg)},'Envoyer la carte par WhatsApp')),
     h('div',{class:'rang'},c.annulable&&lien('Annuler',()=>confirm('Annuler la dernière action sur cette carte ?')&&action(c,{type:'annuler'},'Action annulée')),lien('Modifier',()=>formulaire(c)),lien('Supprimer',()=>confirm('Supprimer définitivement la carte de '+c.prenom+' ? Tous ses tampons seront perdus.')&&essayer(async()=>{await appel('supprimer',{id:c.id});poserInfos(c.id);L=L.filter(x=>x.id!==c.id);accueil()}))),
     histo.length>0&&h('div',{class:'hist'},h('b',{},'Historique'),histo.map(x=>h('div',{},dateFr(x.jour)+' : '+x.quoi))))}
