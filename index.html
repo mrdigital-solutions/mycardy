@@ -308,6 +308,8 @@ async function importer(f){
   }
   info.textContent='Recherche des couleurs du logo…';
   try{
+    // Android ne laisse parfois lire la photo qu'une fois : on la garde en mémoire tout de suite, pour l'envoi.
+    f=new File([await f.arrayBuffer()],'logo',{type:f.type});
     const image=await logoCarre(f);
     if(!image)throw new Error();
     const palette=await couleursLogo(image),piece=f.size>4e6?await alleger(f):f;
@@ -421,7 +423,7 @@ formulaire.addEventListener('submit',async e=>{
   const controles=[...formulaire.elements,$('croix'),$('retoucher')];
   controles.forEach(x=>x.disabled=true);
   try{
-    const r=await fetch(API+'/demande',{method:'POST',body:corps,signal:AbortSignal.timeout(30000)});
+    const r=await fetch(API+'/demande',{method:'POST',body:corps,signal:AbortSignal.timeout(60000)});
     const j=await r.json();
     if(!r.ok||!j.ok){
       $('envoi-erreur').textContent=j.erreur||'Envoi impossible. Veuillez réessayer.';
