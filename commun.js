@@ -1,5 +1,5 @@
 // Adresse du serveur des cartes (Cloudflare)
-const API=location.hostname==='localhost'?'http://localhost:8787':'https://mycardy.mrdigitalsolutions.workers.dev';
+const API=location.hostname==='localhost'?'http://localhost:8790':'https://mycardy.mrdigitalsolutions.workers.dev';
 const S=(v,p)=>'<svg viewBox="'+v+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+p+'</svg>';
 const MOTIFS={lotus:'<svg viewBox="0 0 64 42" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M32 3c7 9 9 20 0 35-9-15-7-26 0-35z"/><path d="M23 14c-5-3-9-4-12-4 0 14 7 24 21 28M41 14c5-3 9-4 12-4 0 14-7 24-21 28"/><path d="M12 22c-4-1-8-1-10 0 5 11 16 17 30 16 14 1 25-5 30-16-2-1-6-1-10 0"/></svg>',
 etoile:S('0 0 24 24','<path d="m12 3 2.7 5.8 6.3.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/>'),coeur:S('0 0 24 24','<path d="M12 20S3.500 14.800 3.500 9A4.500 4.500 0 0 1 12 6.800 4.500 4.500 0 0 1 20.500 9c0 5.800-8.500 11-8.500 11z"/>'),coche:S('0 0 24 24','<path d="m5 12.500 4.500 4.500L19 7.500"/>')};
@@ -16,10 +16,23 @@ const btn=(t,f,plein)=>{const b=h('button',{class:'btn'+(plein?' plein':''),type
 const lien=(t,f)=>h('button',{class:'lien',type:'button',onclick:f},t);
 let _tm;function toast(s){let t=document.getElementById('toast');if(!t){t=h('div',{id:'toast',role:'status'});document.body.append(t)}t.textContent=s;t.hidden=false;clearTimeout(_tm);_tm=setTimeout(()=>t.hidden=true,3500)}
 const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},garder=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+// Boutons de la carte : un nom ou un lien tapé devient l'adresse complète de la page. Erreur : {champ,message}.
+function liensCarte(v){
+  const s=k=>String(v[k]||'').trim(),non=(champ,m)=>{throw Object.assign(new Error(m),{champ})},url=t=>{try{const u=new URL(/^https?:\/\//i.test(t)?t:'https://'+t);u.protocol='https:';return/^[^\s]+\.[a-z]{2,}$/i.test(u.hostname)?u:null}catch{return null}};
+  const o={tel:s('tel').replace(/[^\d+ ]/g,' ').replace(/ +/g,' ').trim(),insta:s('insta'),fb:s('fb'),resa:s('resa')};
+  if(s('tel')&&(!/^\d{8,15}$/.test(o.tel.replace(/\D/g,''))||o.tel.length>20))non('tel','Vérifiez ce numéro.');
+  if(o.insta){const u=/instagram\.com/i.test(o.insta)&&url(o.insta),n=u?(/(^|\.)instagram\.com$/i.test(u.hostname)?u.pathname.split('/')[1]:''):o.insta.replace(/^@/,'');if(!/^[\w.]{1,30}$/.test(n)||/^(p|reels?|stories|explore|tv|share)$/i.test(n)||(!u&&/\.(com|fr|net)$/i.test(n)))non('insta','Collez le lien de votre page Instagram, ou tapez son nom.');o.insta='https://www.instagram.com/'+n+'/'}
+  if(o.fb){const u=url(o.fb);if(u&&/(^|\.)(facebook\.com|fb\.com|fb\.me)$/i.test(u.hostname)&&u.pathname.length>1)o.fb=u.href;else if(/^@?[\w.-]{3,60}$/.test(o.fb)&&!/\.(com|fr|net|me)$/i.test(o.fb))o.fb='https://www.facebook.com/'+o.fb.replace(/^@/,'');else non('fb','Collez le lien de votre page Facebook.')}
+  if(o.resa){const u=url(o.resa);if(!u)non('resa','Collez le lien complet de votre page de rendez-vous.');o.resa=u.href}
+  for(const k of['insta','fb','resa'])if(o[k].length>300)non(k,'Ce lien est trop long.');
+  return o;
+}
+// Tampons plus sombres qu'un fond foncé (ou plus clairs qu'un fond clair) : textes et traits en blanc ou noir, sinon illisibles.
+const lisible=(s,c)=>{const f=lum(c.fond),a=lum(c.accent);if(f>.32?a>f:a<f){s.setProperty('--vif','var(--texte)');s.setProperty('--trait','color-mix(in srgb,var(--texte) 60%,transparent)')}else{s.removeProperty('--vif');s.removeProperty('--trait')}};
 const lum=c=>{const[r,g,b]=[1,3,5].map(i=>{const x=parseInt(c.slice(i,i+2),16)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 function theme(c){
   const s=document.documentElement.style,clair=lum(c.fond)>.32;
-  s.setProperty('--fond',c.fond);s.setProperty('--accent',c.accent);s.setProperty('--texte',clair?'#1d1d1f':'#fff');s.setProperty('--sur',lum(c.accent)>.2?'#1c1206':'#fff');s.setProperty('--profond',clair?'color-mix(in oklab,var(--fond),#fff 45%)':'color-mix(in oklab,var(--fond),#000 45%)');
+  s.setProperty('--fond',c.fond);s.setProperty('--accent',c.accent);s.setProperty('--texte',clair?'#1d1d1f':'#fff');s.setProperty('--sur',lum(c.accent)>.2?'#1c1206':'#fff');lisible(s,c);s.setProperty('--profond',clair?'color-mix(in oklab,var(--fond),#fff 45%)':'color-mix(in oklab,var(--fond),#000 45%)');
   document.body.classList.toggle('elegant',c.style==='elegant');document.querySelector('meta[name=theme-color]')?.setAttribute('content',c.fond);
 }
 function enseigne(c){const d=h('div',{class:'logo'});if(c.logo)d.append(h('img',{src:c.logo,alt:''}));else d.innerHTML=MOTIFS[c.motif]||'';d.append(h('div',{class:'titre a'},c.nom));if(c.sous)d.append(h('div',{class:'titre b'},c.sous));if(c.slogan)d.append(h('div',{class:'c'},c.slogan));return d}

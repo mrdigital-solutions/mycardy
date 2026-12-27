@@ -1,0 +1,26 @@
+.mc-tel{--profond:color-mix(in oklab,var(--fond),#000 45%);--trait:color-mix(in srgb,var(--accent) 60%,transparent);--vif:color-mix(in oklab,var(--accent),var(--texte) 35%);--doux:transparent;--g:linear-gradient(180deg,color-mix(in oklab,var(--accent),#fff 38%),var(--accent) 60%,color-mix(in oklab,var(--accent),#000 14%));--titre:Montserrat,system-ui,sans-serif;position:relative;box-sizing:border-box;width:276px;max-width:100%;margin:0 auto;padding:44px 12px 30px;border:8px solid #10141c;border-radius:44px;background:radial-gradient(120% 60% at 50% 0,color-mix(in oklab,var(--fond),#fff 10%),var(--fond) 50%,var(--profond));color:var(--texte);font:500 15px/1.4 Montserrat,system-ui,sans-serif;text-align:center;overflow-wrap:anywhere;box-shadow:0 26px 44px -24px #0e1e3eb0}
+.mc-tel.clair{--profond:color-mix(in oklab,var(--fond),#fff 45%)}.mc-tel.elegant{--titre:Cinzel,Georgia,serif}
+.mc-tel::before{content:'';position:absolute;top:11px;left:50%;width:76px;height:21px;margin-left:-38px;border-radius:11px;background:#10141c}
+.mc-tel::after{content:'';position:absolute;bottom:9px;left:50%;width:88px;height:4px;margin-left:-44px;border-radius:2px;background:var(--texte);opacity:.55}
+.mc-tel p{margin:0}
+.mc-tel .logo{margin:0;padding:0}
+.mc-tel .logo img{display:block;width:76px;height:76px;object-fit:contain;border-radius:14px;margin:0 auto 6px}
+.mc-tel .logo svg{display:block;width:42px;height:42px;margin:0 auto 6px;color:var(--accent)}
+.mc-tel .logo .titre{font:600 20px/1.15 var(--titre);letter-spacing:.03em;color:var(--vif)}
+.mc-tel.elegant .logo .titre{text-transform:uppercase;font-size:18px}
+.mc-tel .mc-sc{font:600 15px var(--titre);margin-top:9px}.mc-tel .mc-prenom{font-weight:600;font-size:16px;margin-bottom:10px}
+.mc-tel .mc-regle{font:500 13px/1.35 Instrument,system-ui,sans-serif;margin-bottom:9px}
+.mc-cadre{border:1.5px solid var(--trait);border-radius:19px;padding:14px 10px;background:color-mix(in srgb,var(--profond) 45%,transparent)}
+.mc-tel .tampons{gap:7px}.mc-tel .t{font-size:13px}
+.mc-tel .mc-info{font-weight:600;font-size:13px;margin-top:12px;color:var(--vif);text-wrap:balance}
+.mc-tel .mc-qr{width:92px;margin:10px auto 0;padding:4px;border-radius:12px;background:#fff}.mc-qr svg{display:block;width:100%}
+.mc-details{margin-top:18px;overflow-wrap:anywhere}.mc-details ul{list-style:none;margin:0 0 10px;padding:0}
+.mc-details li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #8797ad45}.mc-details li b{flex:none}.mc-details li span{text-align:right}
+.mc-liens{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.mc-liens span{flex:1 1 44%;display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:4px 8px;border-radius:17px;border:1.5px solid var(--trait);font:600 12px Montserrat,system-ui,sans-serif;white-space:nowrap}
+.mc-liens em{font-style:normal}.mc-liens .mc-b-tel{flex-basis:100%}
+.mc-liens .mc-b-rdv{flex-basis:100%;background:var(--g);color:var(--sur);border-color:transparent}
+.mc-liens .mc-b-fb,.mc-liens .mc-b-insta{color:#fff;border-color:transparent;background:#0866ff}
+.mc-liens .mc-b-insta{background:linear-gradient(90deg,#7a35bd,#c02f86 45%,#d92f55 75%,#de4a26);background-origin:border-box}
+.mc-liens svg{display:block;width:16px;height:16px}
+.mc-tel:has(.mc-liens) .mc-qr{width:64px;margin-top:8px}
