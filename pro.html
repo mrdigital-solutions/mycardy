@@ -21,7 +21,7 @@ function accueil(){
     z.replaceChildren(...l.slice(0,100).map(c=>h('button',{class:'cl',type:'button',onclick:()=>ouvrir(c.id)},h('span',{},h('b',{},(c.prenom+' '+(I[c.id]?.nom||'')).trim()),aRemettre(c).length?h('span',{class:'g'},'Cadeau à offrir'):c.maj?'Dernière visite le '+dateFr(c.maj):'Pas encore de visite'),h('span',{class:'n'},c.n+' / '+c.total))));
     if(!l.length)z.append(h('p',{class:'centre',style:'padding:24px 12px'},L.length?'Aucune carte trouvée.':'Aucune carte pour le moment. Créez la première à la prochaine visite.'));else if(l.length>100)z.append(h('p',{class:'petit centre'},'100 cartes affichées sur '+l.length+'. Utilisez la recherche.'))};
   const s=lire('fid-sauve-'+K.id,0),vieux=Object.keys(I).length&&Date.now()-s>14*864e5;
-  montrer(enseigne(K),h('div',{class:'act',style:'margin-bottom:16px'},btn('Scanner une carte',scanner,true),btn('Créer une carte',()=>formulaire()),L.length>0&&h('input',{type:'search',placeholder:'Chercher un prénom ou un numéro','aria-label':'Chercher une carte',value:recherche,oninput:e=>{recherche=e.target.value;remplir()}})),
+  montrer(enseigne(K),h('div',{class:'act',style:'margin-bottom:16px'},btn('Scanner une carte',scanner,true),btn('Créer une carte',()=>formulaire()),contactsOk()&&btn('Choisir dans mes contacts',choisirContacts),fileEnvoi().length>0&&btn(pl(fileEnvoi().length,'carte')+' à envoyer',envois),L.length>0&&h('input',{type:'search',placeholder:'Chercher un prénom ou un numéro','aria-label':'Chercher une carte',value:recherche,oninput:e=>{recherche=e.target.value;remplir()}})),
     vieux&&h('div',{class:'alerte'},'Les noms et numéros sont enregistrés seulement dans ce téléphone. Gardez-en une copie.',btn('Faire une sauvegarde',sauvegarder)),z,h('div',{class:'centre'},lien('Réglages',reglages)),pied());remplir()}
 async function scanner(){
   const aide=t=>montrer(lien('Retour',accueil),h('div',{class:'carte'},h('h2',{class:'titre'},'Scanner une carte'),h('p',{},t),h('p',{style:'margin-top:10px'},"Autre solution : visez le QR code avec l'appareil photo du téléphone, ouvrez le lien, puis touchez « Ouvrir cette carte dans mon appli ».")));
@@ -37,6 +37,39 @@ function formulaire(c){
       const dbl=te&&Object.entries(infos()).find(([id,i])=>id!==c?.id&&i.tel&&telWa(i.tel)===telWa(te)&&L.some(y=>y.id===id));if(dbl){err.textContent='Ce numéro est déjà sur la carte de '+L.find(y=>y.id===dbl[0]).prenom+'.';return}
       b.disabled=true;await essayer(async()=>{const r=await appel(c?'modifier':'creer',{id:c?.id,prenom:pr});const nom=n.value.trim();poserInfos(r.carte.id,nom||te?{nom,tel:te}:null);maj(r.carte);fiche(r,false,!c)});b.disabled=false}},
     h('h2',{class:'titre'},c?'Modifier la fiche':'Nouvelle carte'),h('label',{for:'p'},'Prénom'),p,h('label',{for:'n'},'Nom (facultatif)'),n,h('label',{for:'t'},'Téléphone WhatsApp (facultatif)'),t,h('p',{class:'petit'},"Demandez l'accord de la personne. Le nom et le numéro restent dans ce téléphone."),err,h('button',{class:'btn plein',type:'submit'},c?'Enregistrer':'Créer la carte')));if(!c)p.focus()}
+// Choix dans les contacts du téléphone (Android) : la liste ne quitte pas ce téléphone, seuls le prénom et les tampons partent en ligne
+const contactsOk=()=>'contacts'in navigator&&'ContactsManager'in window;
+const numeroMobile=l=>{const v=(l||[]).filter(telWa);return(v.find(t=>/^33[67]/.test(telWa(t)))||v[0]||'').trim()};
+const fileEnvoi=()=>lire('fid-envoi-'+K.id,[]).filter(id=>L.some(c=>c.id===id)),poserFile=l=>garder('fid-envoi-'+K.id,l);
+async function choisirContacts(){
+  let r;try{r=await navigator.contacts.select(['name','tel'],{multiple:true})}catch{return toast("Les contacts n'ont pas pu être ouverts.")}
+  if(!r?.length)return;
+  const pris=new Set(Object.entries(infos()).filter(([id,i])=>i.tel&&L.some(c=>c.id===id)).map(([,i])=>telWa(i.tel))),l=[];let sans=0,deja=0;
+  for(const x of r){const tel=numeroMobile(x.tel),nom=(x.name?.[0]||'').trim();if(!tel){sans++;continue}if(pris.has(telWa(tel))){deja++;continue}pris.add(telWa(tel));const[a,...b]=nom.split(/\s+/);l.push({prenom:a.slice(0,30),nom:b.join(' ').slice(0,40),tel,n:1})}
+  preparer(l.slice(0,50),[sans&&pl(sans,'contact')+' sans numéro utilisable, non repris.',deja&&pl(deja,'contact')+' déjà avec une carte, non repris.',l.length>50&&'50 cartes au plus à la fois : reprenez les autres ensuite.'].filter(Boolean).join(' '))}
+function preparer(l,note){
+  const err=h('p',{class:'err',role:'alert'}),z=h('div'),b=h('button',{class:'btn plein',type:'submit'}),compte=()=>{b.textContent='Créer '+pl(l.length,'carte');b.disabled=!l.length};
+  const ligne=x=>{const e=h('div',{class:'carte',style:'margin-bottom:10px'},h('div',{class:'duo'},h('input',{value:x.prenom,maxlength:30,placeholder:'Prénom','aria-label':'Prénom',disabled:!!x.id,oninput:e=>{x.prenom=e.target.value}}),
+      h('select',{'aria-label':'Tampons offerts',onchange:e=>{x.n=+e.target.value}},[0,1,2,3].filter(k=>k<=K.total).map(k=>h('option',{value:k,...(k===x.n?{selected:true}:{})},k?pl(k,'tampon'):'Aucun tampon')))),
+      h('div',{class:'rang'},h('span',{class:'petit'},x.nom?x.nom+', '+x.tel:x.tel),!x.id&&lien('Retirer',()=>{l.splice(l.indexOf(x),1);e.remove();compte()})));return e};
+  z.append(...l.map(ligne));compte();
+  montrer(lien('Retour',accueil),h('form',{onsubmit:async e=>{e.preventDefault();if(b.disabled)return;if(l.some(x=>!x.prenom.trim())){err.textContent='Indiquez un prénom sur chaque carte.';return}
+      z.inert=true;b.disabled=true;err.textContent='';const total=l.length;
+      try{while(l.length){const x=l[0];b.textContent='Création '+(total-l.length+1)+' sur '+total;
+          if(!x.id){const r=await appel('creer',{prenom:x.prenom.trim()});x.id=r.carte.id;x.fait=0;poserInfos(x.id,{nom:x.nom,tel:x.tel});maj(r.carte);poserFile([...fileEnvoi(),x.id])}
+          while(x.fait<x.n){x.op||=crypto.randomUUID();const r=await appel('action',{id:x.id,op:x.op,type:'tampon',force:true});x.op=null;x.fait++;maj(r.carte)}
+          l.shift();await new Promise(r=>setTimeout(r,total>20?1500:0))}
+        envois()}
+      catch(x){if(x.code==='connexion')return souci(x);preparer(l,(total-l.length?pl(total-l.length,'carte')+' déjà en place. ':'')+x.message+' Touchez le bouton pour continuer.')}}},
+    h('h2',{class:'titre'},'Nouvelles cartes'),h('p',{class:'petit',style:'margin-bottom:14px'},'Vérifiez les prénoms et choisissez les tampons offerts. '+(K.regle?'Règle : '+K.regle+'.':'')),note&&h('div',{class:'alerte',role:'status'},note),z,h('p',{class:'petit'},'Les noms et numéros restent dans ce téléphone. Écrivez seulement à des personnes qui vous connaissent.'),err,b))}
+function envois(){
+  const l=fileEnvoi().map(id=>L.find(c=>c.id===id)),I=infos();
+  if(!l.length){poserFile([]);accueil();return toast('Toutes les cartes sont envoyées')}
+  const retirer=(c,e)=>{poserFile(fileEnvoi().filter(id=>id!==c.id));e.remove();if(!fileEnvoi().length)envois();else titre.textContent=pl(fileEnvoi().length,'carte')+' à envoyer'},titre=h('h2',{class:'titre'},pl(l.length,'carte')+' à envoyer');
+  montrer(lien('Retour',accueil),titre,h('p',{class:'petit',style:'margin-bottom:14px'},"WhatsApp s'ouvre avec le message prêt. Envoyez-le, puis revenez ici pour la personne suivante."),l.map(c=>{
+    const msg='Bonjour '+c.prenom+', merci pour votre visite chez '+(K.nom+' '+K.sous).trim()+' ! Je vous offre votre carte de fidélité'+(c.n?', avec '+pl(c.n,'tampon')+' déjà dessus':'')+' :\n'+adresseCarte(c.id)+'\n\n'+c.cadeaux.map(x=>pl(x[0],'tampon')+' : '+x[1]).join('\n')+"\n\nGardez ce lien : vos tampons s'y ajoutent tout seuls. Si vous n'en voulez pas, dites-le-moi simplement.";
+    const fait=h('div',{class:'rang',hidden:true},lien('Bien envoyée',()=>retirer(c,e))),e=h('div',{class:'carte',style:'margin-bottom:10px'},h('b',{},(c.prenom+' '+(I[c.id]?.nom||'')).trim()),h('span',{class:'petit'},' '+c.n+' / '+c.total),h('div',{class:'act',style:'margin-top:10px'},h('a',{class:'btn plein',target:'_blank',rel:'noopener',href:'https://wa.me/'+telWa(I[c.id]?.tel||'')+'?text='+encodeURIComponent(msg),onclick:()=>{fait.hidden=false}},'Envoyer par WhatsApp')),fait);return e}),
+    h('div',{class:'centre'},lien('Ne pas envoyer les autres',()=>confirm('Retirer ces cartes de la liste ? Elles restent créées.')&&(poserFile([]),accueil()))))}
 async function action(c,b,dit){
   const op=crypto.randomUUID(),go=x=>appel('action',{id:c.id,op,...b,...x});
   await essayer(async()=>{let r;try{try{r=await go()}catch(e){if(e.code!=='reseau')throw e;r=await go()}}catch(e){if(e.code==='deja'){if(!confirm(e.message+' En ajouter un autre ?'))return;r=await go({force:true})}else{if(e.code==='change')await ouvrir(c.id);throw e}}maj(r.carte);fiche(r,b.type==='tampon');toast(dit)})}
