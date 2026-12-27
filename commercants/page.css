@@ -92,6 +92,10 @@ h1{font-size:clamp(52px,8.4vw,118px);letter-spacing:-.045em;line-height:.94}h2{f
 .papier b{font:700 19px Georgia,serif;letter-spacing:.02em}.papier>div{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:12px 0 10px}.papier i{aspect-ratio:1;border:1.500px solid #a08a68;border-radius:50%;display:grid;place-items:center;font:500 15px Georgia,serif}.papier span{font:italic 14px Georgia,serif}
 .papier .encre{border:0;color:#a3262c;font-size:37px;line-height:1;opacity:.82}.papier .encre:nth-child(1){transform:rotate(-16deg) translate(2px,-3px)}.papier .encre:nth-child(2){transform:rotate(11deg) translate(-3px,4px);opacity:.55}.papier .encre:nth-child(3){transform:rotate(31deg) translate(4px,2px)}
 
+.heros-mots strong{color:#fff;font-weight:600}
+#essayer-logo{gap:10px}
+.heros-mots .conf-logo{font-size:15px;margin-top:12px}
+.heros-mots .conf-logo a{white-space:nowrap}
 .avant-apres ul{list-style:none;padding:0;margin-top:clamp(32px,5vw,64px)}.avant-apres li{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;align-items:baseline;padding:clamp(16px,2vw,26px) 0;border-top:1px solid var(--trait-p);font:600 clamp(21px,2.700vw,36px)/1.15 Bricolage,sans-serif;letter-spacing:-.015em}.avant-apres li:last-child{border-bottom:1px solid var(--trait-p)}
 .avant-apres s{color:#66728a;font-weight:500;text-decoration:none;justify-self:start;background:linear-gradient(#a3262c,#a3262c) 0 56%/var(--barre,100%) 3px no-repeat}.avant-apres b{font-weight:700}
 
@@ -121,3 +125,148 @@ main{overflow-x:clip}.avant-apres{overflow:clip}
 .rond{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--or);color:#1c1206}.rond svg{width:27px;height:27px}.rond.appel{background:#fff;color:var(--nuit)}.rond.insta{color:#fff;background:linear-gradient(45deg,#de4a26,#d92f55 35%,#c02f86 62%,#7a35bd)}.rond.fb{color:#fff;background:#0866ff}.paire{display:flex}.paire{gap:8px}
 @media(max-width:940px){.rdv .large{grid-template-columns:minmax(0,1fr)}.rdv img{max-width:290px;margin:auto;order:2}}
 .uni{white-space:nowrap}
+/* Vitrine et parcours d’essai */
+.sur-titre{color:#f3c774;font-weight:600;letter-spacing:.105em;text-transform:uppercase;font-size:14px;margin-bottom:20px}
+.heros h1{font-size:clamp(48px,7vw,98px);line-height:1;text-wrap:balance}
+.heros h1 em{color:#f3c774;font-style:normal}
+.heros-mots{position:relative;z-index:3}
+.heros-mots p{margin-top:22px}
+.menu-bascule{display:none}
+.pilule nav{gap:clamp(15px,1.8vw,26px)}
+.pilule nav a{white-space:nowrap}
+.pilule nav a:last-child{font-weight:600}
+.essai{grid-template-areas:'mots tel' 'debut tel' 'suite tel';grid-template-rows:auto auto 1fr}
+.essai .debut{grid-area:debut}
+.essai .suite{grid-area:suite}
+/* Le logo et les deux couleurs restent accessibles dès le premier écran du simulateur. */
+.logo-panneau{padding:20px 22px;margin-bottom:22px;border-radius:22px;background:#f3f6fb;border:1px solid #dce4ef}
+.logo-choix{flex-wrap:wrap}
+.logo-panneau .logo-choix label{display:inline-flex;gap:10px;justify-content:center;min-height:50px;background:var(--or);border:0;color:#1c1206;font-size:17px}
+#logo-resultat{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:15px;margin-right:8px}
+#logo-mini{width:58px;height:58px;display:grid;place-items:center;border:2px solid;border-radius:14px}
+#logo-mini img{display:block;object-fit:contain}
+.logo-panneau .logo-choix label:hover{background:#eac47a}
+.nuancier{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid #d2dbe9}
+.nuancier .pipettes{gap:12px 20px}
+.nuancier .pipettes label{display:flex;align-items:center;margin:0;font-size:15px;cursor:pointer}
+.nuancier input{cursor:pointer}
+#restaurer{border:0;background:none;color:var(--nuit);font:600 15px Instrument,sans-serif;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-align:left;padding:0}
+.essai .suite{border-top:1px solid var(--trait-p);margin-top:0}
+.essai-cadeau{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.tester-cadeau{display:inline-flex;gap:9px;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.tester-cadeau:hover{text-decoration:underline}
+.heros-mots .tester-cadeau{color:#f3c774}
+#compteur-cadeau{color:var(--gris);font-size:15px}
+@media(max-width:560px){
+  .logo-panneau{padding:16px}
+  .logo-panneau .logo-choix label{width:100%;padding-inline:10px}
+  .logo-panneau .logo-choix button{padding:0;min-height:40px}
+  .nuancier .pipettes{gap:8px 12px}
+  .nuancier .pipettes label{gap:6px}
+  .nuancier .pipettes input{width:44px}
+  .heros-mots .essai-cadeau{justify-content:center;margin-top:0}
+}
+.tel .info,#recap{overflow-wrap:anywhere}
+#creer,#essai{scroll-margin-top:-20px}
+html:has(#essai:target){scroll-behavior:auto}
+#essai{padding-block:clamp(40px,6vw,92px);background:radial-gradient(ellipse at top left,#213a61,transparent 70%),#101a2e}
+.demande{display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center}
+.demande h2{font-size:clamp(36px,5vw,71px);line-height:1.04}
+.demande .conditions,.demande #recap{font-size:16px;margin-top:16px}
+.canaux{border-radius:26px;padding:26px 30px;background:#ffffff0b;border:1px solid #ffffff36}
+.canaux p:first-of-type,.canaux [hidden]+p{margin-top:0}
+.canaux #recap{color:#ffda8b;font-weight:600}
+.canaux .agir{gap:12px;margin-top:20px}
+.canaux .bouton{width:100%}
+.courriel{background:transparent;border:1px solid #b5c7e2}
+@media(max-width:1050px){.pilule{gap:14px}.pilule nav{font-size:16px}}
+@media(max-width:940px){
+  .pilule{position:relative;padding:6px 8px;gap:8px}
+  .pilule .cta{margin-left:0;padding:0 16px}
+  .menu-bascule{display:grid;place-items:center;cursor:pointer;margin-left:auto;border:0;background:transparent;color:var(--encre);width:44px;height:44px}
+  .menu-bascule[aria-expanded=true]+nav{display:grid;gap:0;position:absolute;inset:calc(100% + 8px) 0 auto auto;width:min(290px,100%);max-height:calc(100dvh - 100px);overflow:auto;background:white;border-radius:22px;box-shadow:0 14px 36px #07193440;padding:10px 24px}
+  .pilule nav a+a{border-top:1px solid var(--trait-p)}
+  .essai{grid-template-columns:minmax(0,1fr);grid-template-areas:'mots' 'debut' 'tel' 'suite';gap:20px;max-width:590px}
+  .essai .tel{min-height:0;padding-top:38px;border-radius:36px;border-width:7px;box-shadow:0 14px 30px -18px #1f2f4a99}
+  .essai .tel .qr,.essai .tel .sc,.essai .tel .prenom{display:none}
+  .essai .tel .logo svg{width:32px;height:32px}
+  .essai .tel .cadre{margin-top:10px;padding-block:12px}
+  .essai .tel .info{min-height:0;margin-top:10px}
+  .essai .tel small{margin-top:6px}
+  .demande{grid-template-columns:1fr;gap:22px;max-width:640px}
+  .demande p{font-size:17px;margin-top:14px}
+  .canaux{padding:20px}
+  .canaux .agir{margin-top:14px}
+  .bloc{padding-block:54px}
+  .heros-mots p{max-width:36em}
+  .heros h1{max-width:12em}
+}
+@media(max-width:560px){
+  .pilule .cta span{display:none}
+  .pilule .marque{gap:6px;font-size:19px}
+  .pilule .marque img{width:34px;height:34px}
+  .heros .agir{margin-top:22px}
+  .heros-mots p{margin-top:16px;font-size:17px}
+  .sur-titre{font-size:12px;margin-bottom:14px;letter-spacing:.08em}
+  .heros-mots .petit-prix{font-size:15px;margin-top:10px}
+  .heros h1{font-size:clamp(43px,11.8vw,60px)}
+  .heros .agir .second{margin-inline:auto}
+  .demande .conditions,.demande #recap{font-size:15px;line-height:1.45;margin-top:12px}
+  .canaux{padding:0;border:0;background:none}
+  .canaux [hidden]+p{margin-top:0}
+  .choix button{padding-inline:10px}
+  .prix .montant{white-space:normal;font-size:clamp(46px,15vw,80px)}
+  .montant small{white-space:nowrap;font-size:18px}
+}
+@media(max-width:359px){
+  .pilule{gap:3px}
+  .pilule .cta{padding:0 12px;font-size:15px}
+  .pilule .marque img{width:30px;height:30px}
+  .pilule .marque{font-size:17px}
+  .bouton{font-size:16px;padding:12px 14px}
+}
+
+
+#tel{scroll-margin-block:12px}
+.tampons .cadeau-anime{grid-column:1/-1}
+@media(max-width:940px){.essai .tel{padding-top:46px}}
+
+.tel .revoir{display:block;color:var(--texte);background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:40px;font:600 14px Instrument,system-ui,sans-serif;cursor:pointer}
+@media(min-width:941px) and (max-height:820px){.essai .tel{min-height:590px}.essai .tel .qr{width:84px}.essai .tel .logo svg{width:36px;height:36px}}
+
+/* Programme de fidélité de la carte de démonstration */
+.programme{margin-top:22px;max-width:570px}.programme h3{margin-bottom:20px;font-size:26px}
+.titre-programme{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px}
+.titre-programme label{margin:0}
+.programme select,.fin-palier{padding:0 12px;min-height:48px;background:white;color:var(--encre);border:1.5px solid #8390a8;border-radius:13px;font:600 16px Instrument,sans-serif}
+.titre-programme select{width:90px}
+.reglages .programme input[type=text]{min-width:0;max-width:none;min-height:48px;font-size:16px;padding:8px 12px}
+.palier{display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:10px;align-items:center;margin-bottom:10px}
+.palier select{width:100%}
+.fin-palier{display:grid;place-items:center;background:var(--nuit);color:white;border-color:var(--nuit)}
+.palier .fin-palier+input{grid-column:2/-1}
+.programme button{cursor:pointer;min-height:44px;background:white;color:var(--encre);border:none;font:600 16px Instrument,sans-serif}
+.programme .retirer-palier{border-radius:50%;font-size:24px;background:var(--papier)}
+.programme .ajout{padding:0;text-decoration:underline;text-underline-offset:4px}
+.tests-paliers{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tests-paliers button{padding:10px 15px;border-radius:24px;background:var(--or);color:#1c1206}
+.tests-paliers button:hover{background:#eac47a}
+#compteur-cadeau{margin-top:8px}
+#recap{white-space:pre-line}
+.tel .regle-carte,.tel .etape-suivante{text-align:center;color:var(--texte);font:500 14px/1.35 Instrument,system-ui,sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+.tel .regle-carte{margin-bottom:10px}
+.tel .etape-suivante{margin-top:8px}
+@media(max-width:480px){.palier{grid-template-columns:62px minmax(0,1fr) 44px;gap:6px}.palier select{padding-inline:6px}.tests-paliers button{flex:1 1 124px;padding-inline:8px;font-size:15px}}
+
+#creer{padding-top:clamp(34px,4vw,60px)}
+.essai .mots h2{font-size:clamp(34px,4.6vw,58px)}
+.essai .mots p{margin-top:12px}
+@media(max-width:940px){
+  .heros-mots .conf-logo{font-size:15px}
+}
+@media(max-width:560px){
+  .heros-mots .conf-logo{text-align:center}
+  .heros-mots .conf-logo a{display:block;padding:7px 0}
+  .heros .agir{justify-content:center}
+  .heros-mots .essai-cadeau{margin-top:4px}
+}

@@ -14,24 +14,81 @@ addEventListener('hashchange',versCarte);
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mycardy","applicationCategory":"BusinessApplication","operatingSystem":"Android, iOS, Web","url":"https://mycardy.mrdigitalsolutions.fr/","description":"Carte de fidélité numérique aux couleurs de chaque commerce.","publisher":{"@type":"Organization","name":"MR Digital Solutions","url":"https://mrdigitalsolutions.fr/"},"offers":[{"@type":"Offer","name":"Abonnement mensuel","price":"9.99","priceCurrency":"EUR"},{"@type":"Offer","name":"Abonnement annuel","price":"99.00","priceCurrency":"EUR"}]}</script>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("anim")</script></head><body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<header class="entete"><div class="pilule"><a class="marque" href="./"><img src="icone-192.png" alt="" width="40" height="40">Mycardy</a><nav aria-label="Menu"><a href="#marche">En images</a><a href="#rendez-vous">Rendez-vous</a><a href="#prix">Prix</a><a href="#questions">Questions</a></nav><a class="espace" href="pro.html">Mon espace</a><a class="cta" href="#creer">Créer ma carte</a></div></header>
+<header class="entete"><div class="pilule">
+  <a class="marque" href="#contenu"><img src="icone-192.png" alt="" width="40" height="40">Mycardy</a>
+  <button type="button" class="menu-bascule" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="navigation" aria-label="Menu"><a href="#creer">Personnaliser</a><a href="#marche">Démo</a><a href="#rendez-vous">Rendez-vous</a><a href="#prix">Tarifs</a><a href="#questions">Questions</a><a href="pro.html">Espace pro</a></nav>
+  <a class="cta" href="#essai">Essayer<span>&nbsp;30 jours</span></a>
+</div></header>
 <main id="contenu">
 <section class="heros nuit"><div class="large">
-  <div class="heros-mots"><h1>Le carton, c'est fini.</h1><p>La carte de fidélité de votre commerce passe dans le téléphone de vos clients. À votre nom, à vos couleurs, toujours à jour.</p><div class="agir"><a class="bouton or" href="#creer">Créer ma carte</a><a class="second" href="#marche">La voir en images</a></div><p class="petit-prix" id="macarte" hidden><a href="carte.html">Ouvrir ma carte de fidélité</a></p><script>if(mesCartes.length)document.getElementById("macarte").hidden=false</script><p class="petit-prix">30 jours gratuits, puis 9,99 € par mois. Sans engagement.</p></div>
+  <div class="heros-mots">
+    <div class="sur-titre">Carte de fidélité numérique</div>
+    <h1>Votre carte, <em>à vos couleurs.</em></h1>
+    <p><strong>Ajoutez votre logo.</strong> Mycardy reprend automatiquement ses couleurs pour le fond et les tampons de votre carte de fidélité.</p>
+    <div class="agir">
+      <button class="bouton or" type="button" id="essayer-logo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3M7 8l5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg><span id="action-logo">Essayer mon logo</span></button>
+      <a class="second" href="#essai">Demander 30 jours gratuits</a>
+    </div>
+    <p class="conf-logo">Votre logo reste sur votre appareil. <a href="#creer">Personnaliser ma carte</a></p>
+    <div class="essai-cadeau"><a class="tester-cadeau" href="#tel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C1 -1 4 13 12 8C23 -1 20 13 12 8Z"/></svg>Tester le premier cadeau</a></div>
+    <p class="petit-prix" id="macarte" hidden><a href="carte.html">Ouvrir ma carte de fidélité</a></p><script>if(mesCartes.length)document.getElementById("macarte").hidden=false</script><p class="petit-prix">Sans carte bancaire. Puis 9,99 € par mois ou 99 € par an si vous continuez.</p></div>
   <div class="heros-scene"><div class="papier" id="papier" aria-hidden="true"><b>Carte de fidélité</b><div><i class="encre">★</i><i class="encre">★</i><i class="encre">★</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div><span>10 passages = 1 cadeau</span></div><div class="tel" id="tel0" role="img" aria-label="Une carte de fidélité numérique qui reçoit ses tampons en direct"></div></div>
 </div></section>
-<section class="bloc avant-apres"><div class="large"><h2>On oublie son carton. Pas son téléphone.</h2>
-  <ul><li><s>Perdue au fond du sac</s><b>Toujours dans la poche</b></li><li><s>Des cartons à réimprimer</s><b>Rien à imprimer, jamais</b></li><li><s>Le tampon introuvable</s><b>Un geste sur votre écran</b></li><li><s>Un numéro à retrouver</s><b>Rendez-vous en un bouton</b></li><li><s>Des carrés vides, sans nom</s><b>Vous voyez qui a gagné un cadeau</b></li></ul></div></section>
+<section class="bloc avant-apres"><div class="large"><h2>On oublie sa carte, pas son téléphone.</h2>
+  <ul><li><s>Perdue au fond du sac</s><b>Toujours dans la poche</b></li><li><s>Des cartes à réimprimer</s><b>Rien à imprimer, jamais</b></li><li><s>Le tampon introuvable</s><b>Un geste sur votre écran</b></li><li><s>Un numéro à retrouver</s><b>Rendez-vous en un bouton</b></li><li><s>Des carrés vides, sans nom</s><b>Vous voyez qui a gagné un cadeau</b></li></ul></div></section>
 <section class="bloc blanc" id="creer"><div class="large essai">
-  <div class="mots"><h2>Créez la vôtre en une minute</h2><p>Importez votre logo : la carte prend ses couleurs toute seule. Rien n'est envoyé tant que vous ne nous écrivez pas.</p></div>
-  <div class="tel" id="tel"></div>
-  <div class="reglages">
-    <label for="nom">Tapez le nom de votre commerce</label><input type="text" id="nom" maxlength="30" autocomplete="organization" placeholder="Votre commerce">
-    <fieldset><legend>Choisissez une ambiance</legend><div class="choix" id="ambiances"></div></fieldset>
-    <fieldset><legend>Ou vos propres couleurs</legend><div class="pipettes"><label><input type="color" id="fond">Fond</label><label><input type="color" id="accent">Tampons</label></div></fieldset>
+  <div class="mots">
+    <h2>Essayez votre logo</h2>
+    <p>Voyez le résultat sur la carte, puis ajustez les couleurs, le tampon et l’écriture à votre goût.</p>
+  </div>
+  <div class="reglages debut">
+    <div class="logo-panneau">
+      <div class="logo-choix">
+        <a id="logo-resultat" href="#tel" hidden><span id="logo-mini"></span>Voir ma carte</a>
+        <input type="file" id="logo" accept="image/*" aria-describedby="logo-info">
+        <label for="logo">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3M7 8l5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+          <span id="logo-libelle">Essayer mon logo</span>
+        </label>
+        <button type="button" id="sans" hidden>Retirer le logo</button>
+      </div>
+      <p class="aide" id="logo-info" role="status">PNG ou JPG. Votre logo reste sur votre appareil.</p>
+      <div class="nuancier">
+        <div class="pipettes">
+          <label><input type="color" id="fond">Fond</label>
+          <label><input type="color" id="accent">Tampons</label>
+        </div>
+        <button id="restaurer" type="button" hidden>Reprendre les couleurs du logo</button>
+      </div>
+    </div>
+    <label for="nom">Nom de votre commerce</label><input type="text" id="nom" maxlength="30" autocomplete="organization" placeholder="Votre commerce">
     <div class="deux"><fieldset><legend>Dessin du tampon</legend><div class="choix" id="motifs"></div></fieldset><fieldset><legend>Écriture</legend><div class="choix" id="styles"></div></fieldset></div>
-    <fieldset><legend>Votre logo, si vous en avez un</legend><div class="logo-choix"><input type="file" id="logo" accept="image/*"><label for="logo">Essayer mon logo</label><button type="button" id="sans" hidden>Retirer</button></div><p class="aide" id="logo-info" role="status">Il est mis à la bonne taille, et la carte prend ses couleurs.</p></fieldset>
-    <div class="agir"><a class="bouton" id="wa" href="https://wa.me/33668139751">Demander cette carte sur WhatsApp</a><a id="mail" href="mailto:contact@mrdigitalsolutions.fr">ou par e-mail</a></div>
+    <fieldset><legend>Autres palettes de couleurs</legend><div class="choix" id="ambiances"></div></fieldset>
+  </div>
+  <div class="tel" id="tel" tabindex="-1"></div>
+  <div class="reglages suite">
+    <div class="programme">
+      <h3>Vos règles et vos cadeaux</h3>
+      <div class="titre-programme">
+        <label for="seuil">Tampons par carte</label><select id="seuil"></select>
+      </div>
+      <label for="condition">Règle et exclusions (facultatif)</label>
+      <input type="text" id="condition" maxlength="90" autocomplete="off" aria-describedby="aide-condition" placeholder="Ex. 1 tampon par visite, hors promotions">
+      <p class="aide" id="aide-condition">Précisez les offres ou prestations exclues. Votre texte apparaît sur la carte de vos clients.</p>
+      <fieldset><legend>Vos cadeaux</legend>
+        <div id="paliers"></div>
+        <div class="palier">
+          <span class="fin-palier" id="dernier"></span>
+          <input type="text" id="cadeau" aria-label="Cadeau de fin de carte" maxlength="60" placeholder="Cadeau final" autocomplete="off">
+        </div>
+        <button type="button" class="ajout" id="ajout-palier">+ Ajouter un palier</button>
+      </fieldset>
+      <p class="aide" id="aide-paliers" role="status">Après chaque cadeau, votre client garde ses tampons jusqu’à la fin de la carte.</p>
+      <div class="tests-paliers" id="tests-paliers" role="group" aria-label="Tester chaque cadeau"></div>
+      <p id="compteur-cadeau"></p>
+    </div>
+    <div class="agir"><a class="bouton" id="demander-carte" href="#essai">Demander cette carte</a><a class="second" href="#prix">Voir les tarifs</a></div>
     <p>30 jours gratuits, sans carte bancaire.</p>
   </div>
 </div></section>
@@ -41,43 +98,215 @@ addEventListener('hashchange',versCarte);
   <div><h2>Le prochain <span class="uni">rendez-vous</span> est à un bouton</h2><p>Votre client ouvre sa carte pour ses tampons. Tout ce qu'il faut pour revenir est déjà là.</p>
   <ul><li><span class="rond rdv" data-ico="rdv" aria-hidden="true"></span><div><h3>Prendre rendez-vous</h3><p>Le bouton ouvre votre page de réservation, Planity ou une autre.</p></div></li><li><span class="rond appel" data-ico="tel" aria-hidden="true"></span><div><h3>Appeler</h3><p>Il touche, ça sonne chez vous. Aucun numéro à chercher.</p></div></li><li><span class="paire"><span class="rond insta" data-ico="insta" aria-hidden="true"></span><span class="rond fb" data-ico="fb" aria-hidden="true"></span></span><div><h3>Vous suivre</h3><p>Instagram et Facebook, avec leurs couleurs, à portée de pouce.</p></div></li></ul></div></div></section>
 <section class="bloc blanc garde-b"><div class="large"><h2>Vos clients restent vos clients</h2><p>Le nom de famille et le numéro que vous notez restent dans votre téléphone. En ligne, la carte ne contient que le prénom, les tampons, les cadeaux et les dates de visite. Rien n'est vendu, et il n'y a pas de publicité.</p></div></section>
-<section class="bloc prix nuit" id="prix"><div class="large"><div><h2>Un seul prix, tout compris</h2><ul><li>Votre carte préparée à votre nom et à vos couleurs</li><li>De 3 à 15 tampons, avec vos cadeaux et votre règle</li><li>Autant de clients que vous voulez</li><li>Les mises à jour et l'aide par message</li><li>Sans engagement : vous arrêtez quand vous voulez</li></ul></div>
-  <div><p class="montant">9,99 € <small>par mois</small></p><p class="an">ou 99 € par an, soit environ 2 mois offerts</p><a class="bouton or" href="#creer">Commencer mes 30 jours gratuits</a><p class="fin">Aucune carte bancaire pendant l'essai. Si vous ne continuez pas, vous ne payez rien. Prix nets, TVA non applicable, art. 293 B du CGI. <a href="commercants/cgv.html">Conditions de vente</a></p></div></div></section>
+<section class="bloc prix nuit" id="prix"><div class="large"><div><h2>Une formule, deux façons de payer</h2><ul><li>Votre carte préparée à votre nom et à vos couleurs</li><li>De 3 à 15 tampons, avec vos cadeaux et votre règle</li><li>Autant de clients que vous voulez</li><li>Les mises à jour et l'aide par message</li><li>Votre lien de réservation directement sur la carte</li></ul></div>
+  <div><p class="montant">9,99 € <small>par mois</small></p><p class="an">ou <b>99 € par an</b> en un seul paiement, soit 8,25 € par mois. Vous économisez 20,88 € par an.</p>
+  <a class="bouton or" href="#essai">Demander 30 jours gratuits</a>
+  <p class="fin">L’essai s’arrête sans prélèvement. Si vous souscrivez ensuite, l’abonnement se renouvelle automatiquement chaque mois ou chaque année. Résiliez à tout moment par e-mail pour la fin de la période payée, sans remboursement au prorata.</p>
+  <p class="fin">Prix nets. TVA non applicable, art. 293 B du CGI. <a href="commercants/cgv.html">Conditions de vente</a></p></div></div></section>
 <section class="bloc" id="questions"><div class="large faq-g"><h2>Vos questions</h2><div class="faq">
-  <details><summary>Mes clients doivent-ils installer une application ?</summary><p>Non. La carte s'ouvre avec un lien. Ils peuvent ensuite l'ajouter à leur écran d'accueil pour la retrouver comme une application.</p></details>
-  <details><summary>Ça marche sur iPhone et sur Android ?</summary><p>Oui, pour vos clients comme pour vous. Sur iPhone, vous scannez avec l'appareil photo ; sur Android, directement dans Mycardy.</p></details>
+  <details><summary>Mes clients doivent-ils installer une application ?</summary><p>Non. Un lien suffit pour ouvrir la carte, sans compte à créer. Ils peuvent ensuite l'ajouter à leur écran d'accueil pour la retrouver comme une application.</p></details>
+  <details><summary>Ça marche sur iPhone et sur Android ?</summary><p>Oui, pour vos clients comme pour vous. Sur iPhone, vous scannez avec l'appareil photo ; sur Android, directement dans Mycardy. La sélection depuis le carnet de contacts est disponible avec Chrome sur Android.</p></details>
   <details><summary>Je n'ai pas de logo, c'est gênant ?</summary><p>Non. Choisissez un dessin de tampon et deux couleurs : la carte est déjà à votre image. Si vous avez un logo un jour, on l'ajoute.</p></details>
   <details><summary>Que se passe-t-il à la fin des 30 jours ?</summary><p>Vous choisissez de continuer, au mois ou à l'année, ou d'arrêter. Rien n'est prélevé automatiquement à la fin de l'essai, puisque vous n'avez donné aucune carte bancaire.</p></details>
+  <details><summary>Puis-je garder mon outil de réservation ?</summary><p>Oui. Le bouton « Prendre rendez-vous » ouvre votre page habituelle, par exemple Planity.</p></details>
+  <details><summary>Qui peut voir une carte ?</summary><p>Toute personne qui possède le lien personnel peut consulter la carte. Gardez-le privé. Le lien seul ne permet pas d’ajouter un tampon.</p></details>
   <details><summary>Et si je change de téléphone ?</summary><p>Les tampons sont en ligne : vous les retrouvez avec votre code. Les noms et numéros sont dans votre téléphone : une sauvegarde, proposée dans les réglages, permet de les reprendre.</p></details>
 </div></div></section>
-<section class="bloc final nuit"><div class="large"><h2>Rangez le tampon encreur.</h2><p>Écrivez-nous : on prépare votre carte avec vous, et vous l'essayez 30 jours.</p><div class="agir"><a class="bouton or" id="wa2" href="https://wa.me/33668139751">Écrire sur WhatsApp</a><a class="second" href="mailto:contact@mrdigitalsolutions.fr">contact@mrdigitalsolutions.fr</a></div></div></section>
+<section class="bloc final nuit" id="essai" tabindex="-1" aria-labelledby="titre-essai">
+  <div class="large demande">
+    <div><h2 id="titre-essai">30 jours pour essayer Mycardy</h2>
+      <p>Indiquez le nom de votre commerce dans le message. Nous préparons la carte avec vous. L’essai commence à la remise de votre code d’accès.</p>
+      <p class="conditions">Sans carte bancaire, sans prélèvement automatique. Un essai par commerce.</p>
+    </div>
+    <div class="canaux">
+      <p id="recap" hidden></p>
+      <p class="conditions">En demandant l’ouverture de votre essai, vous acceptez les <a href="commercants/cgv.html" target="_blank" rel="noopener">conditions de vente</a>.</p>
+      <div class="agir"><a class="bouton or" id="wa" href="https://wa.me/33668139751">Demander sur WhatsApp</a><a class="bouton courriel" id="mail" href="mailto:contact@mrdigitalsolutions.fr">Demander par e-mail</a></div>
+      <p class="conditions">Vérifiez le message avant de l’envoyer. <a href="#creer" id="modifier">Personnaliser ma carte</a></p>
+      <p class="conditions">Une question ? <a href="mailto:contact@mrdigitalsolutions.fr?subject=Question%20Mycardy">Écrivez-nous</a></p>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="pied-p nuit"><div class="large"><a href="pro.html">Mon espace commerçant</a><a href="commercants/cgv.html">Conditions générales de vente</a><a href="mentions.html">Mentions légales et données</a><a href="https://mrdigitalsolutions.fr/">MR Digital Solutions</a><br>© 2026 MR Digital Solutions, SIREN 834 059 453</div></footer>
 <script src="commun.js"></script><script src="qr.js"></script><script src="commercants/js/gsap.min.js"></script><script src="commercants/js/ScrollTrigger.min.js"></script><script>{
 const $=id=>document.getElementById(id),AMB=[['Coiffure','#17383a','#f0a58a','etoile','moderne'],['Ongles','#f7dfe4','#b03a5b','coeur','moderne'],['Institut','#dfe8dc','#4d6b4f','lotus','elegant'],['Barbier','#212224','#d9803f','etoile','elegant'],['Café','#4a3022','#f2cd93','coche','moderne']];
 const NOMS={etoile:'Étoile',lotus:'Lotus',coeur:'Cœur',coche:'Coche'},ST={moderne:'Moderne',elegant:'Élégant'};
-const c={fond:AMB[0][1],accent:AMB[0][2],motif:AMB[0][3],style:AMB[0][4]},k={n:3,total:10,offerts:[],cadeaux:[[5,'une surprise'],[10,'un cadeau au choix']]};let amb='Coiffure',logo='';
-const bouton=(t,on,f,avant)=>h('button',{type:'button','aria-pressed':String(on),onclick:f},avant,t);
+const seuil=$('seuil'), cadeau=$('cadeau'), condition=$('condition'), bonus=[{n:5,texte:'5 €'}];
+for(let i=3;i<=15;i++)seuil.add(new Option(String(i),String(i),i===10,i===10));
+let personnalise=false, amb='Coiffure',logo='';
+cadeau.value='Une prestation offerte';
+const initiale=AMB.find(a=>a[0]===amb);
+const c={fond:initiale[1],accent:initiale[2],motif:initiale[3],style:initiale[4]},k={n:3,total:10,offerts:[],cadeaux:[]};
+const rang=n=>n+(n===1?'er':'e');
+function tester(n){
+  k.n=n;dessin(true);
+  $('tel').focus({preventScroll:true});
+  $('tel').scrollIntoView({block:'center',behavior:'instant'});
+}
+function editerPaliers(){
+  const total=Number(seuil.value);
+  const zone=$('paliers');
+  zone.replaceChildren();
+  bonus.forEach((g,i)=>{
+    const choix=h('select',{'aria-label':'Tampon du cadeau '+(i+1)});
+    const min=i?bonus[i-1].n+1:1, max=i+1<bonus.length?bonus[i+1].n-1:total-1;
+    for(let n=min;n<=max;n++)choix.add(new Option(rang(n),String(n),n===g.n,n===g.n));
+    choix.addEventListener('change',()=>{
+      g.n=Number(choix.value);personnalise=true;editerPaliers();dessin();
+      zone.children[i].children[0].focus({preventScroll:true});
+    });
+    const champ=h('input',{type:'text',maxlength:60,autocomplete:'off',placeholder:'Votre cadeau','aria-label':'Cadeau au '+rang(g.n)+' tampon'});
+    champ.value=g.texte;
+    champ.addEventListener('input',()=>{g.texte=champ.value;personnalise=true;dessin()});
+    const retirer=h('button',{class:'retirer-palier',type:'button','aria-label':'Supprimer le cadeau du '+rang(g.n)+' tampon',onclick:()=>{
+      bonus.splice(i,1);personnalise=true;editerPaliers();dessin();$('ajout-palier').focus({preventScroll:true});
+    }},'×');
+    zone.append(h('div',{class:'palier'},choix,champ,retirer));
+  });
+  $('dernier').textContent=rang(total);
+  $('ajout-palier').hidden=bonus.length>=2;
+  $('tests-paliers').replaceChildren(...[...bonus.map(g=>g.n),total].map(n=>
+    h('button',{type:'button',onclick:()=>tester(n)},'Tester le '+rang(n)+' tampon')));
+}
+$('ajout-palier').addEventListener('click',()=>{
+  if(bonus.length>=2)return;
+  const total=Number(seuil.value),libres=Array.from({length:total-1},(_,i)=>i+1).filter(n=>!bonus.some(g=>g.n===n));
+  const cible=bonus.length? (bonus[0].n>=total-1?bonus[0].n/2:(total+bonus[0].n)/2):total/2;
+  const g={n:libres.reduce((a,b)=>Math.abs(a-cible)<Math.abs(b-cible)?a:b),texte:''};
+  bonus.push(g);bonus.sort((a,b)=>a.n-b.n);personnalise=true;editerPaliers();dessin();
+  $('paliers').children[bonus.indexOf(g)].children[1].focus();
+});
+let paletteLogo=null;
+const bouton=(t,on,f,avant)=>h('button',{type:'button','aria-pressed':String(on),onclick:()=>{personnalise=true;f()}},avant,t);
 function choisir(z,l,actif,f,avant){const z0=$(z),i=[...z0.children].indexOf(document.activeElement);z0.replaceChildren(...l.map(([v,t])=>bouton(t,v===actif,()=>f(v),avant?.(v))));if(i>=0)z0.children[i].focus({preventScroll:true})}
 function dessin(neuf){
+  k.total=Number(seuil.value);
+  k.cadeaux=[...bonus.map(g=>[g.n,g.texte.trim()||'Une surprise']),[k.total,cadeau.value.trim()||'Une surprise']];
+  k.n=Math.min(k.n,k.total);
+  // Dans cette démo seulement, les cadeaux des étapes précédentes sont considérés comme remis.
+  k.offerts=k.cadeaux.filter(([n])=>n<k.n).map(([n])=>n);
+  const gain=k.cadeaux.find(([n])=>n===k.n);
   const e=$('tel'),clair=lum(c.fond)>.32,s=e.style;e.className='tel'+(clair?' clair':'')+(c.style==='elegant'?' elegant':'');
   s.setProperty('--fond',c.fond);s.setProperty('--accent',c.accent);s.setProperty('--texte',clair?'#1d1d1f':'#fff');s.setProperty('--sur',lum(c.accent)>.2?'#1c1206':'#fff');
   const fini=k.n>=k.total,av=document.activeElement?.classList.contains('tampon');
-  e.replaceChildren(enseigne({nom:$('nom').value.trim()||'Votre commerce',motif:c.motif,logo}),h('p',{class:'sc'},'Carte de fidélité'),h('p',{class:'prenom'},'Camille'),h('div',{class:'cadre'},tampons(k,c.motif,neuf),h('p',{class:'info','aria-live':'polite'},phrase({...k,offerts:k.n>5?[5]:[]})),svg(QR('https://mycardy.mrdigitalsolutions.fr/'),'qr')),
-    h('button',{class:'tampon',type:'button',onclick:()=>{k.n=fini?1:k.n+1;dessin(true)}},fini?'Recommencer':'Ajouter un tampon'),h('small',{},'Exemple : touchez pour essayer'));
+  e.replaceChildren(enseigne({nom:$('nom').value.trim()||'Votre commerce',motif:c.motif,logo}),h('p',{class:'sc'},'Carte de fidélité'),h('p',{class:'prenom'},'Camille'),...(condition.value.trim()?[h('p',{class:'regle-carte'},condition.value.trim())]:[]),h('div',{class:'cadre'},tampons(k,c.motif,neuf),h('p',{class:'info','aria-live':'polite'},phrase(k)),gain&&!fini&&h('p',{class:'etape-suivante'},'Prochain cadeau au '+rang(prochain(k)[0])+' tampon · '+prochain(k)[1]),svg(QR('https://mycardy.mrdigitalsolutions.fr/'),'qr')),
+    h('button',{class:'tampon',type:'button',onclick:()=>{k.n=fini?0:k.n+1;dessin(true)}},fini?'Recommencer':'Ajouter un tampon'),h('small',{},fini?'Exemple de récompense':'Exemple · '+k.n+' sur '+k.total));
+  if(gain&&typeof ouvrirCadeau==='function'){
+    const rejouer=()=>ouvrirCadeau(e.querySelector('.tampons'),[gain[1]]);
+    if(neuf)rejouer();
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      e.lastElementChild.replaceWith(h('button',{class:'revoir',type:'button',onclick:rejouer},'Revoir le cadeau'));
+  }
   if(av)e.querySelector('.tampon').focus({preventScroll:true});
+  // L’animation de l’accueil retrouve la même identité que le simulateur.
+  if(typeof CustomEvent==='function'){
+    document.dispatchEvent(new CustomEvent('mycardy:apercu',{detail:logo?{...c,logo,nom:$('nom').value.trim()||'Votre commerce'}:null}));
+  }
+  $('logo-resultat').hidden=!logo;
+  $('logo-mini').style.backgroundColor=c.fond;
+  $('logo-mini').style.borderColor=c.accent;
   $('fond').value=c.fond;$('accent').value=c.accent;
-  const nom=$('nom').value.trim(),t='Bonjour, je voudrais essayer Mycardy gratuitement pendant 30 jours.\n\nNom du commerce : '+nom+'\nCouleur de fond : '+c.fond+'\nCouleur des tampons : '+c.accent+'\nDessin : '+NOMS[c.motif]+'\nÉcriture : '+ST[c.style]+(logo?'\n\nJe vous envoie mon logo avec ce message.':'');
-  $('wa').href=$('wa2').href='https://wa.me/33668139751?text='+encodeURIComponent(t);$('mail').href='mailto:contact@mrdigitalsolutions.fr?subject='+encodeURIComponent('Essai Mycardy'+(nom?', '+nom:''))+'&body='+encodeURIComponent(t);
+  $('compteur-cadeau').textContent=k.n+' sur '+k.total+' tampons';
+  $('restaurer').hidden=!paletteLogo||(c.fond===paletteLogo.fond&&c.accent===paletteLogo.accent);
+  if(paletteLogo&&info.textContent!=='Recherche des couleurs du logo…'){
+    if(!$('restaurer').hidden)info.textContent='Couleurs personnalisées. Votre logo reste sur la carte.';
+    else if(info.textContent.startsWith('Couleurs personnalisées'))info.textContent='Couleurs du logo appliquées.';
+  }
+  const nom=$('nom').value.trim();
+  const lignes=['Bonjour, je souhaite essayer Mycardy gratuitement pendant 30 jours'+(nom?' pour '+nom:'')+'.'];
+  if(personnalise){
+    lignes.push('', 'Fond : '+c.fond,'Tampons : '+c.accent,'Motif : '+NOMS[c.motif],'Écriture : '+ST[c.style],
+      'Carte de '+k.total+' tampons');
+    if(condition.value.trim())lignes.push('Règle et exclusions : '+condition.value.trim());
+    for(const [n,t] of k.cadeaux)lignes.push(rang(n)+' tampon : '+t);
+    if(logo)lignes.push('Je souhaite utiliser mon logo.');
+  }
+  $('recap').hidden=!personnalise;
+  $('recap').textContent=[nom||'Votre carte',condition.value.trim(),...k.cadeaux.map(([n,t])=>rang(n)+' tampon · '+t),logo?'Joignez votre logo au message.':''].filter(Boolean).join('\n');
+  $('modifier').textContent=personnalise?'Modifier ma carte':'Personnaliser ma carte';
+  const message=encodeURIComponent(lignes.join('\r\n'));
+  $('wa').href='https://wa.me/33668139751?text='+message;
+  $('mail').href='mailto:contact@mrdigitalsolutions.fr?subject='+encodeURIComponent('Essai Mycardy'+(nom?' — '+nom:''))+'&body='+message;
 }
 function tout(){
   choisir('ambiances',AMB.map(a=>[a[0],a[0]]),amb,v=>{const a=AMB.find(x=>x[0]===v);amb=v;[,c.fond,c.accent,c.motif,c.style]=a;tout()},v=>{const a=AMB.find(x=>x[0]===v);return h('i',{style:'--f:'+a[1]+';--a:'+a[2]})});
   choisir('motifs',Object.entries(NOMS),c.motif,v=>{c.motif=v;tout()},v=>{const d=document.createElement('span');d.style.display='grid';d.innerHTML=MOTIFS[v];return d});
   choisir('styles',Object.entries(ST),c.style,v=>{c.style=v;tout()});dessin();
 }
-$('nom').addEventListener('input',()=>dessin());for(const x of['fond','accent'])$(x).addEventListener('input',e=>{const v=e.target.value;c[x]=v;amb='';for(const b of $('ambiances').children)b.setAttribute('aria-pressed','false');dessin()});
-const info=$('logo-info'),dit=info.textContent;let avant=null;
-$('logo').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const l=await logoCarre(f),k=await couleursLogo(l);avant??={fond:c.fond,accent:c.accent,amb};logo=l;Object.assign(c,k||{fond:avant.fond,accent:avant.accent});amb=k?'':avant.amb;$('sans').hidden=false;info.textContent=(k?'La carte a pris les couleurs de votre logo, vous pouvez les changer. ':'')+'Joignez le logo à votre message : il reste sur votre appareil.'}catch{info.textContent='Cette image n\'est pas lisible. Essayez un fichier PNG ou JPG.'}tout();if(logo&&innerWidth<941)$('tel').scrollIntoView({block:'center'})});
-$('sans').addEventListener('click',()=>{logo='';if(avant&&!amb)({fond:c.fond,accent:c.accent,amb}=avant);avant=null;$('sans').hidden=true;info.textContent=dit;tout();$('logo').focus()});
-tout();
+for(const champ of [$('nom'),cadeau,condition,seuil])champ.addEventListener('input',()=>{
+  personnalise=true;
+  if(champ===seuil){
+    const total=Number(seuil.value);
+    let suivant=total,change=false;
+    for(let i=bonus.length-1;i>=0;i--){
+      const n=Math.min(bonus[i].n,suivant-1);
+      if(n!==bonus[i].n)change=true;
+      suivant=bonus[i].n=n;
+    }
+    $('aide-paliers').textContent=change?'Les paliers ont été rapprochés pour tenir sur cette carte. Vous pouvez les modifier.':'Après chaque cadeau, votre client garde ses tampons jusqu’à la fin de la carte.';
+    k.n=Math.min(k.n,total-1);editerPaliers();
+  }
+  dessin();
+});
+for(const x of['fond','accent'])$(x).addEventListener('input',e=>{personnalise=true;const v=e.target.value;c[x]=v;amb='';for(const b of $('ambiances').children)b.setAttribute('aria-pressed','false');dessin()});
+const info=$('logo-info'),dit=info.textContent;
+let avant=null,importEnCours=0;
+$('essayer-logo').addEventListener('click',()=>$('logo').click());
+$('logo').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const numero=++importEnCours;
+  $('creer').scrollIntoView({block:'start',behavior:'instant'});
+  $('logo').focus({preventScroll:true});
+  info.textContent='Recherche des couleurs du logo…';
+  try{
+    const image=await logoCarre(f);
+    if(!image)throw new Error();
+    const palette=await couleursLogo(image);
+    if(numero!==importEnCours)return;
+    avant??={fond:c.fond,accent:c.accent,amb};
+    logo=image;personnalise=true;paletteLogo=palette;
+    $('logo-mini').replaceChildren(h('img',{src:logo,alt:'',width:44,height:44}));
+    if(palette){Object.assign(c,palette);amb=''}
+    else{c.fond=avant.fond;c.accent=avant.accent;amb=avant.amb}
+    $('sans').hidden=false;
+    $('logo-libelle').textContent=$('action-logo').textContent='Changer de logo';
+    info.textContent=palette?'Couleurs du logo appliquées. Vous pouvez ajuster le fond et les tampons.':'Logo ajouté. Choisissez les couleurs du fond et des tampons ci-dessous.';
+    tout();
+  }catch{
+    if(numero===importEnCours)info.textContent='Image illisible. Essayez un fichier PNG ou JPG.';
+  }
+});
+$('restaurer').addEventListener('click',()=>{
+  if(!paletteLogo)return;
+  Object.assign(c,paletteLogo);amb='';tout();
+  info.textContent='Couleurs du logo rétablies.';
+  $('fond').focus({preventScroll:true});
+});
+$('sans').addEventListener('click',()=>{
+  importEnCours++;logo='';paletteLogo=null;
+  $('logo-mini').replaceChildren();
+  if(avant&&!amb)({fond:c.fond,accent:c.accent,amb}=avant);
+  avant=null;$('sans').hidden=true;info.textContent=dit;
+  $('logo-libelle').textContent=$('action-logo').textContent='Essayer mon logo';tout();$('logo').focus();
+});
+for(const lienTest of document.querySelectorAll('.tester-cadeau')){
+  lienTest.addEventListener('click',ev=>{
+    if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+    ev.preventDefault();
+    tester(k.cadeaux[0][0]);
+  });
+}
+$('demander-carte').addEventListener('click',()=>{personnalise=true;dessin()});
+editerPaliers();tout();
+const menu=document.querySelector('.menu-bascule'), nav=$('navigation'), mobile=matchMedia('(max-width:940px)');
+const fermer=()=>menu.setAttribute('aria-expanded','false');
+menu.hidden=false;
+menu.addEventListener('click',()=>menu.getAttribute('aria-expanded')==='true'?fermer():menu.setAttribute('aria-expanded','true'));
+document.addEventListener('click',ev=>{if(!menu.contains(ev.target))fermer()});
+document.addEventListener('focusin',ev=>{if(!nav.contains(ev.target)&&ev.target!==menu)fermer()});
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){fermer();menu.focus()}
+});
+mobile.addEventListener?.('change',fermer);
 }</script><script src="commercants/js/page.js"></script></body></html>
