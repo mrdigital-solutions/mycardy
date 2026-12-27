@@ -170,6 +170,7 @@ addEventListener('hashchange',versCarte);
       <p>Votre code d’accès, à garder pour vous :</p>
       <p id="code-acces"></p>
       <button type="button" id="copier-code">Copier le code</button>
+      <p id="par-mail" hidden></p>
       <div class="mc-mobile"><span id="qr-pro" aria-hidden="true"></span><p>Pour l’ouvrir sur votre téléphone, scannez ce QR code ou allez sur <b>mycardy.mrdigitalsolutions.fr/pro.html</b>, puis tapez votre code une seule fois.</p></div>
       <a class="bouton" href="pro.html">Ouvrir mon espace</a>
     </div>
@@ -433,6 +434,7 @@ formulaire.addEventListener('submit',async e=>{
       // Cet appareil est connecté tout de suite ; si ça échoue, le code suffit.
       try{const p=await api('/connexion',{code:j.code});garder('fid-pro',{jeton:p.jeton})}catch{}
       $('code-acces').textContent=j.code;$('copier-code').textContent='Copier le code';
+      $('par-mail').hidden=!j.mail;$('par-mail').textContent='Il arrive aussi par e-mail à '+contact.email+'. Pensez à regarder les indésirables.';
       $('qr-pro').innerHTML=QR('https://mycardy.mrdigitalsolutions.fr/pro.html');
       $('titre-succes').textContent='Votre carte est prête !';
       $('suite').textContent='Merci '+contact.prenom+' ! La carte de '+carte.nom+' est en place. Vos 30 jours commencent aujourd’hui.';

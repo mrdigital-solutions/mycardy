@@ -16,6 +16,9 @@ const btn=(t,f,plein)=>{const b=h('button',{class:'btn'+(plein?' plein':''),type
 const lien=(t,f)=>h('button',{class:'lien',type:'button',onclick:f},t);
 let _tm;function toast(s){let t=document.getElementById('toast');if(!t){t=h('div',{id:'toast',role:'status'});document.body.append(t)}t.textContent=s;t.hidden=false;clearTimeout(_tm);_tm=setTimeout(()=>t.hidden=true,3500)}
 const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},garder=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+// Mettre l'appli sur l'écran d'accueil
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ANDROID=/Android/i.test(UA),installee=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const guideInstall=()=>h('ol',{},(IOS?['Touchez le bouton Partager du navigateur (un carré avec une flèche vers le haut).','Choisissez « Sur l\'écran d\'accueil ».','Touchez « Ajouter ».']:['Touchez le menu du navigateur (les trois points ou les trois traits).','Choisissez « Ajouter à l\'écran d\'accueil\u00a0» ou «\u00a0Installer\u00a0».','Confirmez.']).map(x=>h('li',{},x)));
 // Boutons de la carte : un nom ou un lien tapé devient l'adresse complète de la page. Erreur : {champ,message}.
 function liensCarte(v){
   const s=k=>String(v[k]||'').trim(),non=(champ,m)=>{throw Object.assign(new Error(m),{champ})},url=t=>{try{const u=new URL(/^https?:\/\//i.test(t)?t:'https://'+t);u.protocol='https:';return/^[^\s]+\.[a-z]{2,}$/i.test(u.hostname)?u:null}catch{return null}};

@@ -12,7 +12,7 @@ function demandesAccueil(){
       const {demandes}=await appel('demandes');
       const attente=demandes.filter(d=>!d.commerce),traitees=demandes.filter(d=>d.commerce);
       const ligne=d=>h('button',{class:'cl',onclick:()=>voirDemande(d)},h('span',{},h('b',{},d.nom),
-        new Date(d.cree).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})),h('span',{style:'margin-left:auto'},'Voir ›'));
+        new Date(d.cree).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+(d.mail==='echec'?' · e-mail non envoyé':'')),h('span',{style:'margin-left:auto'},'Voir ›'));
       zone.replaceChildren(...(attente.length?[h('h2',{class:'titre'},'À activer ('+attente.length+')'),...attente.map(ligne)]:[]),
         h('h2',{class:'titre'},'Nouveaux commerces ('+traitees.length+')'),
         ...(traitees.length?traitees.slice(0,5).map(ligne):[h('p',{class:'petit'},'Aucun pour le moment.')]),
@@ -34,10 +34,10 @@ async function voirDemande(d){
       }catch(e){err.textContent=e.message}
     });
     const activer=btn('Créer et activer ce commerce',async()=>{
-      if(!confirm('Activer les 30 jours de '+c.nom+' maintenant ? Vous devrez transmettre son code au commerçant.'))return;
+      if(!confirm('Activer les 30 jours de '+c.nom+' maintenant ? Son code s’affichera ensuite.'))return;
       try{
         const resultat=await appel('demande/activer',{id:d.id});
-        montrerCode(resultat.code,c.nom,p);
+        montrerCode(resultat.code,c.nom,p,resultat.mail);
       }catch(e){err.textContent=e.message+' Actualisez la liste avant de réessayer.'}
     },true);
     const retirer=btn('Supprimer la demande',async()=>{
@@ -54,13 +54,17 @@ async function voirDemande(d){
         h('p',{class:'petit',style:'margin-top:14px'},'Fond '+c.fond+' · Tampons '+c.accent+' · '+({etoile:'Étoile',lotus:'Lotus',coeur:'Cœur',coche:'Coche'})[c.motif]+' · '+(c.style==='moderne'?'Moderne':'Élégant')),
         r.format&&h('div',{class:'act'},fichier)),
       h('p',{class:'petit',style:'margin-top:14px'},'Ces coordonnées restent privées. Une demande non activée est effacée après 30 jours.'),
-      err,h('div',{class:'act'},r.commerce?h('p',{},'Essai ouvert. Pour redonner un code ou suspendre, ouvrez ce commerce dans la liste.'):activer,retirer));
+      r.commerce&&h('p',{class:r.mail==='echec'?'err':'petit',style:'margin-top:14px'},{envoye:'E-mail envoyé avec le code.',echec:'E-mail non envoyé. Vérifiez l’adresse, ou donnez un nouveau code.'}[r.mail]||'Aucun e-mail envoyé pour ce commerce.'),
+      err,h('div',{class:'act'},r.commerce?btn(r.mailPret?'Envoyer un nouveau code par e-mail':'Créer un nouveau code',async()=>{
+        if(!confirm('Créer un nouveau code pour '+c.nom+' ? L’ancien ne marchera plus et ses téléphones seront déconnectés. Ses cartes ne changent pas.'))return;
+        try{const x=await appel('demande/code',{id:d.id});montrerCode(x.code,c.nom,p,x.mail)}catch(e){err.textContent=e.message}
+      },true):activer,retirer));
   }catch(e){toast(e.message)}
 }
 
 async function liste(){theme(NEUF);if(!cle)return entree();try{const r=await appel('liste');montrer(h('h1',{},'Gestion'),demandesAccueil(),h('h2',{class:'titre'},'Commerces'),h('p',{class:'petit centre',style:'margin-bottom:16px'},r.wallet?'Google Wallet est branché.':'Google Wallet n\'est pas encore branché.'),r.commerces.map(c=>h('button',{class:'cl',onclick:()=>editer(c)},h('span',{},h('b',{},(c.nom+' '+c.sous).trim()),c.actif?etatAcces(c.acces):'Suspendu'),h('span',{class:'n'},pl(c.nb,'carte')))),h('div',{class:'act'},btn('Ajouter un commerce',()=>editer(),true)),h('div',{class:'centre'},lien('Se déconnecter de cet appareil',()=>{try{localStorage.removeItem('fid-cle');sessionStorage.removeItem('fid-cle')}catch{}cle='';entree()})))}catch(e){entree(e.message)}}
 const numero=t=>{const n=t.replace(/[^+0-9]/g,'');return n.startsWith('+')?n.slice(1):n.startsWith('00')?n.slice(2):n.replace(/^0/,'33')};
-const montrerCode=(c,nom,p)=>montrer(h('h1',{},nom),h('div',{class:'carte',style:'margin-top:18px'},h('p',{},"Code d'accès à donner au commerçant. Il ne sera plus affiché ensuite."),h('p',{class:'code'},c),h('p',{class:'petit'},'Le commerçant ouvre '+new URL('pro.html',location.href).href+' et tape ce code une fois.'),p&&h('div',{class:'act'},h('a',{class:'btn or',target:'_blank',rel:'noopener',href:'https://wa.me/'+numero(p.tel)+'?text='+encodeURIComponent('Bonjour '+p.prenom+', votre carte '+nom+' est prête. Vos 30 jours gratuits commencent aujourd’hui.\n\nOuvrez '+new URL('pro.html',location.href).href+' et tapez ce code une seule fois : '+c+'\n\nGardez ce code pour vous.')},'Envoyer à '+p.prenom+' par WhatsApp')),h('div',{class:'act'},btn('Copier',async()=>{try{await navigator.clipboard.writeText(c);toast('Code copié')}catch{toast('Copie impossible, notez le code')}}),btn('Terminé',liste,true))));
+const montrerCode=(c,nom,p,mail)=>montrer(h('h1',{},nom),h('div',{class:'carte',style:'margin-top:18px'},h('p',{},"Code d'accès à donner au commerçant. Il ne sera plus affiché ensuite."),h('p',{class:'code'},c),mail===true&&h('p',{},'Il vient aussi de partir par e-mail à '+p.email+'.'),mail===false&&h('p',{class:'err'},'L’e-mail n’est pas parti. Envoyez le code par WhatsApp.'),h('p',{class:'petit'},'Le commerçant ouvre '+new URL('pro.html',location.href).href+' et tape ce code une fois.'),p&&h('div',{class:'act'},h('a',{class:'btn or',target:'_blank',rel:'noopener',href:'https://wa.me/'+numero(p.tel)+'?text='+encodeURIComponent('Bonjour '+p.prenom+', voici votre code Mycardy pour '+nom+'.\n\nOuvrez '+new URL('pro.html',location.href).href+' et tapez ce code une seule fois : '+c+'\n\nGardez ce code pour vous.')},'Envoyer à '+p.prenom+' par WhatsApp')),h('div',{class:'act'},btn('Copier',async()=>{try{await navigator.clipboard.writeText(c);toast('Code copié')}catch{toast('Copie impossible, notez le code')}}),btn('Terminé',liste,true))));
 function editer(c){
   const v={...NEUF,...c},ch={};let logo=null;const err=h('p',{class:'err',role:'alert'}),z=(k,l,at={})=>[h('label',{for:'x'+k},l),ch[k]=h('input',{id:'x'+k,value:v[k],...at})],choix=(k,l,o)=>[h('label',{for:'x'+k},l),ch[k]=h('select',{id:'x'+k},Object.entries(o).map(([a,b])=>h('option',{value:a,selected:v[k]===a},b)))];
   const pals=[0,1,2].map(i=>[h('input',{type:'number','aria-label':'Tampons du cadeau '+(i+1),value:v.cadeaux[i]?.[0]??''}),h('input',{maxlength:60,'aria-label':'Cadeau '+(i+1),value:v.cadeaux[i]?.[1]??''})]);

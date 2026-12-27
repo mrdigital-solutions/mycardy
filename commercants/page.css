@@ -336,3 +336,4 @@ body:has(#inscription[open]){overflow:hidden}
 .mc-voir{justify-self:start;font-weight:600;font-size:14px;color:#344968!important}
 .mc-retour{justify-self:center;min-height:44px;padding:0 10px;border:0;background:none;color:#344968;font:600 15px Instrument,system-ui;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(max-width:700px){#inscription .mc-liens span:not(.mc-b-rdv){flex:1 1 0;min-width:0}#inscription .mc-liens span:not(.mc-b-rdv) em{display:none}}
+#succes #acces #par-mail{margin:2px 0 14px;font-size:15px;color:#475670;overflow-wrap:anywhere}#succes #par-mail[hidden]{display:none}
