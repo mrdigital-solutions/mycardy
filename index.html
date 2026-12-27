@@ -24,13 +24,9 @@ addEventListener('hashchange',versCarte);
 <section class="heros nuit"><div class="large">
   <div class="heros-mots">
     <div class="sur-titre">Carte de fidélité numérique</div>
-    <h1>Votre carte, <em>à vos couleurs.</em></h1>
-    <p><strong>Ajoutez votre logo.</strong> Mycardy reprend automatiquement ses couleurs pour le fond et les tampons de votre carte de fidélité.</p>
-    <div class="agir">
-      <button class="bouton or" type="button" id="essayer-logo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3M7 8l5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg><span id="action-logo">Essayer mon logo</span></button>
-      <a class="second" href="#essai">Demander 30 jours gratuits</a>
-    </div>
-    <p class="conf-logo">Votre logo reste sur votre appareil. <a href="#creer">Personnaliser ma carte</a></p>
+    <h1>Donnez envie de <em>revenir.</em></h1>
+    <p>Envoyez votre carte à vos couleurs par WhatsApp. À chaque visite, scannez son QR code et ajoutez un tampon. Vos clients retrouvent leurs cadeaux et votre lien de réservation au même endroit.</p>
+    <div class="agir"><a class="bouton or" href="#essai">Demander 30 jours gratuits</a><a class="second" href="#creer">Personnaliser ma carte</a></div>
     <div class="essai-cadeau"><a class="tester-cadeau" href="#tel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C1 -1 4 13 12 8C23 -1 20 13 12 8Z"/></svg>Tester le premier cadeau</a></div>
     <p class="petit-prix" id="macarte" hidden><a href="carte.html">Ouvrir ma carte de fidélité</a></p><script>if(mesCartes.length)document.getElementById("macarte").hidden=false</script><p class="petit-prix">Sans carte bancaire. Puis 9,99 € par mois ou 99 € par an si vous continuez.</p></div>
   <div class="heros-scene"><div class="papier" id="papier" aria-hidden="true"><b>Carte de fidélité</b><div><i class="encre">★</i><i class="encre">★</i><i class="encre">★</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div><span>10 passages = 1 cadeau</span></div><div class="tel" id="tel0" role="img" aria-label="Une carte de fidélité numérique qui reçoit ses tampons en direct"></div></div>
@@ -39,37 +35,43 @@ addEventListener('hashchange',versCarte);
   <ul><li><s>Perdue au fond du sac</s><b>Toujours dans la poche</b></li><li><s>Des cartes à réimprimer</s><b>Rien à imprimer, jamais</b></li><li><s>Le tampon introuvable</s><b>Un geste sur votre écran</b></li><li><s>Un numéro à retrouver</s><b>Rendez-vous en un bouton</b></li><li><s>Des carrés vides, sans nom</s><b>Vous voyez qui a gagné un cadeau</b></li></ul></div></section>
 <section class="bloc blanc" id="creer"><div class="large essai">
   <div class="mots">
-    <h2>Essayez votre logo</h2>
-    <p>Voyez le résultat sur la carte, puis ajustez les couleurs, le tampon et l’écriture à votre goût.</p>
+    <h2>Votre carte à l’image de votre commerce</h2>
+    <p>Ajoutez votre logo : Mycardy reprend ses couleurs sur votre carte. Vous pouvez ensuite les ajuster.</p>
   </div>
   <div class="reglages debut">
+    <label class="etape" for="nom"><i>1</i>Le nom de votre commerce</label><input type="text" id="nom" maxlength="30" autocomplete="organization" placeholder="Votre commerce">
+    <h3 class="etape"><i>2</i>Votre logo</h3>
     <div class="logo-panneau">
+      <ol class="passage" id="passage">
+        <li><span class="case" id="p-logo"></span><b>Votre logo</b></li>
+        <li><span class="case couleurs"><i id="p-fond"></i><i id="p-accent"></i></span><b>Ses couleurs</b></li>
+        <li><a class="case mini" id="p-carte" href="#tel" aria-label="Voir la carte en grand"><span id="p-mini"></span><i></i><i></i><i></i><i></i><i></i><i></i></a><b>Votre carte</b></li>
+      </ol>
       <div class="logo-choix">
-        <a id="logo-resultat" href="#tel" hidden><span id="logo-mini"></span>Voir ma carte</a>
         <input type="file" id="logo" accept="image/*" aria-describedby="logo-info">
         <label for="logo">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3M7 8l5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
-          <span id="logo-libelle">Essayer mon logo</span>
+          <span id="logo-libelle">Importer mon logo</span>
         </label>
         <button type="button" id="sans" hidden>Retirer le logo</button>
       </div>
       <p class="aide" id="logo-info" role="status">PNG ou JPG. Votre logo reste sur votre appareil.</p>
-      <div class="nuancier">
-        <div class="pipettes">
-          <label><input type="color" id="fond">Fond</label>
-          <label><input type="color" id="accent">Tampons</label>
-        </div>
-        <button id="restaurer" type="button" hidden>Reprendre les couleurs du logo</button>
-      </div>
     </div>
-    <label for="nom">Nom de votre commerce</label><input type="text" id="nom" maxlength="30" autocomplete="organization" placeholder="Votre commerce">
-    <div class="deux"><fieldset><legend>Dessin du tampon</legend><div class="choix" id="motifs"></div></fieldset><fieldset><legend>Écriture</legend><div class="choix" id="styles"></div></fieldset></div>
-    <fieldset><legend>Autres palettes de couleurs</legend><div class="choix" id="ambiances"></div></fieldset>
+    <h3 class="etape" id="t-ambiance"><i>3</i>Pas de logo ? Choisissez une ambiance</h3>
+    <div class="choix" id="ambiances" role="group" aria-labelledby="t-ambiance"></div>
+    <h3 class="etape"><i>4</i>Changez les couleurs si vous le souhaitez</h3>
+    <div class="nuancier">
+      <label><input type="color" id="fond"><b>Couleur du fond</b><span class="modifier"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Modifier</span></label>
+      <label><input type="color" id="accent"><b>Couleur des tampons</b><span class="modifier"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Modifier</span></label>
+      <button id="restaurer" type="button" hidden>Reprendre les couleurs du logo</button>
+    </div>
+    <h3 class="etape"><i>5</i>Le dessin du tampon et l’écriture</h3>
+    <div class="deux"><fieldset><legend>Dessin</legend><div class="choix" id="motifs"></div></fieldset><fieldset><legend>Écriture</legend><div class="choix" id="styles"></div></fieldset></div>
   </div>
   <div class="tel" id="tel" tabindex="-1"></div>
   <div class="reglages suite">
     <div class="programme">
-      <h3>Vos règles et vos cadeaux</h3>
+      <h3 class="etape"><i>6</i>Vos règles et vos cadeaux</h3>
       <div class="titre-programme">
         <label for="seuil">Tampons par carte</label><select id="seuil"></select>
       </div>
@@ -130,7 +132,7 @@ addEventListener('hashchange',versCarte);
 </main>
 <footer class="pied-p nuit"><div class="large"><a href="pro.html">Mon espace commerçant</a><a href="commercants/cgv.html">Conditions générales de vente</a><a href="mentions.html">Mentions légales et données</a><a href="https://mrdigitalsolutions.fr/">MR Digital Solutions</a><br>© 2026 MR Digital Solutions, SIREN 834 059 453</div></footer>
 <script src="commun.js"></script><script src="qr.js"></script><script src="commercants/js/gsap.min.js"></script><script src="commercants/js/ScrollTrigger.min.js"></script><script>{
-const $=id=>document.getElementById(id),AMB=[['Coiffure','#17383a','#f0a58a','etoile','moderne'],['Ongles','#f7dfe4','#b03a5b','coeur','moderne'],['Institut','#dfe8dc','#4d6b4f','lotus','elegant'],['Barbier','#212224','#d9803f','etoile','elegant'],['Café','#4a3022','#f2cd93','coche','moderne']];
+const $=id=>document.getElementById(id),AMB=[['Coiffure','#17383a','#f0a58a','etoile','moderne'],['Onglerie','#f7dfe4','#b03a5b','coeur','moderne'],['Institut','#dfe8dc','#4d6b4f','lotus','elegant'],['Barbier','#121213','#d9ae55','etoile','elegant'],['Café','#4a3022','#f2cd93','coche','moderne'],['Spa et massage','#efe6d6','#5f7355','lotus','elegant'],['Restaurant','#1d3b2f','#f1e3c4','coche','elegant'],['Fleuriste','#f8f6ef','#3f7a45','coeur','moderne']];
 const NOMS={etoile:'Étoile',lotus:'Lotus',coeur:'Cœur',coche:'Coche'},ST={moderne:'Moderne',elegant:'Élégant'};
 const seuil=$('seuil'), cadeau=$('cadeau'), condition=$('condition'), bonus=[{n:5,texte:'5 €'}];
 for(let i=3;i<=15;i++)seuil.add(new Option(String(i),String(i),i===10,i===10));
@@ -203,9 +205,7 @@ function dessin(neuf){
   if(typeof CustomEvent==='function'){
     document.dispatchEvent(new CustomEvent('mycardy:apercu',{detail:logo?{...c,logo,nom:$('nom').value.trim()||'Votre commerce'}:null}));
   }
-  $('logo-resultat').hidden=!logo;
-  $('logo-mini').style.backgroundColor=c.fond;
-  $('logo-mini').style.borderColor=c.accent;
+  passage();
   $('fond').value=c.fond;$('accent').value=c.accent;
   $('compteur-cadeau').textContent=k.n+' sur '+k.total+' tampons';
   $('restaurer').hidden=!paletteLogo||(c.fond===paletteLogo.fond&&c.accent===paletteLogo.accent);
@@ -252,12 +252,14 @@ for(const champ of [$('nom'),cadeau,condition,seuil])champ.addEventListener('inp
 for(const x of['fond','accent'])$(x).addEventListener('input',e=>{personnalise=true;const v=e.target.value;c[x]=v;amb='';for(const b of $('ambiances').children)b.setAttribute('aria-pressed','false');dessin()});
 const info=$('logo-info'),dit=info.textContent;
 let avant=null,importEnCours=0;
-$('essayer-logo').addEventListener('click',()=>$('logo').click());
-$('logo').addEventListener('change',async e=>{
+$('logo').addEventListener('change',e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
-  const numero=++importEnCours;
   $('creer').scrollIntoView({block:'start',behavior:'instant'});
   $('logo').focus({preventScroll:true});
+  importer(f);
+});
+async function importer(f){
+  const numero=++importEnCours;
   info.textContent='Recherche des couleurs du logo…';
   try{
     const image=await logoCarre(f);
@@ -266,17 +268,16 @@ $('logo').addEventListener('change',async e=>{
     if(numero!==importEnCours)return;
     avant??={fond:c.fond,accent:c.accent,amb};
     logo=image;personnalise=true;paletteLogo=palette;
-    $('logo-mini').replaceChildren(h('img',{src:logo,alt:'',width:44,height:44}));
     if(palette){Object.assign(c,palette);amb=''}
     else{c.fond=avant.fond;c.accent=avant.accent;amb=avant.amb}
     $('sans').hidden=false;
-    $('logo-libelle').textContent=$('action-logo').textContent='Changer de logo';
-    info.textContent=palette?'Couleurs du logo appliquées. Vous pouvez ajuster le fond et les tampons.':'Logo ajouté. Choisissez les couleurs du fond et des tampons ci-dessous.';
-    tout();
+    $('logo-libelle').textContent='Changer de logo';
+    info.textContent=palette?'Les couleurs de votre logo sont sur votre carte. Vous pouvez les ajuster.':'Logo ajouté. Choisissez les couleurs du fond et des tampons ci-dessous.';
+    tout();animerPassage();
   }catch{
     if(numero===importEnCours)info.textContent='Image illisible. Essayez un fichier PNG ou JPG.';
   }
-});
+}
 $('restaurer').addEventListener('click',()=>{
   if(!paletteLogo)return;
   Object.assign(c,paletteLogo);amb='';tout();
@@ -285,10 +286,9 @@ $('restaurer').addEventListener('click',()=>{
 });
 $('sans').addEventListener('click',()=>{
   importEnCours++;logo='';paletteLogo=null;
-  $('logo-mini').replaceChildren();
   if(avant&&!amb)({fond:c.fond,accent:c.accent,amb}=avant);
   avant=null;$('sans').hidden=true;info.textContent=dit;
-  $('logo-libelle').textContent=$('action-logo').textContent='Essayer mon logo';tout();$('logo').focus();
+  $('logo-libelle').textContent='Importer mon logo';tout();$('logo').focus();
 });
 for(const lienTest of document.querySelectorAll('.tester-cadeau')){
   lienTest.addEventListener('click',ev=>{
@@ -298,6 +298,17 @@ for(const lienTest of document.querySelectorAll('.tester-cadeau')){
   });
 }
 $('demander-carte').addEventListener('click',()=>{personnalise=true;dessin()});
+// Du logo à la carte : gris tant qu'il n'y a pas de logo
+const VIDE='<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 18 5.5-5 3.5 3 3-2.5 4.5 4"/></svg>';
+function passage(){
+  $('passage').classList.toggle('vide',!logo);
+  for(const z of [$('p-logo'),$('p-mini')])logo?z.replaceChildren(h('img',{src:logo,alt:''})):z.innerHTML=VIDE;
+  $('passage').style.setProperty('--f',logo?c.fond:'#e6e9ef');$('passage').style.setProperty('--a',logo?c.accent:'#b4bccb');
+}
+function animerPassage(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  [...$('passage').children].forEach((x,i)=>x.animate?.([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*380,easing:'ease-out',fill:'backwards'}));
+}
 editerPaliers();tout();
 const menu=document.querySelector('.menu-bascule'), nav=$('navigation'), mobile=matchMedia('(max-width:940px)');
 const fermer=()=>menu.setAttribute('aria-expanded','false');

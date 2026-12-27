@@ -28,7 +28,6 @@ a{color:var(--nuit);text-underline-offset:3px}:focus-visible{outline:3px solid #
 .choix i{width:22px;height:22px;border-radius:50%;background:linear-gradient(90deg,var(--f) 50%,var(--a) 50%);box-shadow:0 0 0 1px #0003}
 .choix svg{width:22px;height:20px}
 .deux{display:flex;flex-wrap:wrap;gap:0 40px}
-.pipettes{display:flex;gap:18px;flex-wrap:wrap}.pipettes label{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;margin:0}.pipettes input{width:48px;height:44px;border:1.5px solid var(--trait-p);border-radius:12px;padding:3px;background:#fff;cursor:pointer}
 .logo-choix{display:flex;gap:10px;align-items:center}.logo-choix input{position:absolute;opacity:0;width:1px;height:1px}.reglages .logo-choix label,.logo-choix button{display:inline-flex;align-items:center;min-height:46px;padding:6px 20px;margin:0;border-radius:23px;border:1.5px solid var(--nuit);background:#fff;color:var(--encre);font:600 16px Instrument,sans-serif;cursor:pointer}.logo-choix button{border-color:transparent;background:none;text-decoration:underline;padding:6px 10px}.logo-choix input:focus-visible+label{outline:3px solid #2f6fd6;outline-offset:3px}.aide{font-size:15.5px;color:var(--gris);margin-top:8px}
 .tel .logo img{display:block;width:100px;height:100px;object-fit:contain;border-radius:18px;margin:0 auto 6px}
 .agir{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}.agir+p{margin-top:12px;color:var(--gris);font-size:16px}
@@ -93,9 +92,6 @@ h1{font-size:clamp(52px,8.4vw,118px);letter-spacing:-.045em;line-height:.94}h2{f
 .papier .encre{border:0;color:#a3262c;font-size:37px;line-height:1;opacity:.82}.papier .encre:nth-child(1){transform:rotate(-16deg) translate(2px,-3px)}.papier .encre:nth-child(2){transform:rotate(11deg) translate(-3px,4px);opacity:.55}.papier .encre:nth-child(3){transform:rotate(31deg) translate(4px,2px)}
 
 .heros-mots strong{color:#fff;font-weight:600}
-#essayer-logo{gap:10px}
-.heros-mots .conf-logo{font-size:15px;margin-top:12px}
-.heros-mots .conf-logo a{white-space:nowrap}
 .avant-apres ul{list-style:none;padding:0;margin-top:clamp(32px,5vw,64px)}.avant-apres li{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;align-items:baseline;padding:clamp(16px,2vw,26px) 0;border-top:1px solid var(--trait-p);font:600 clamp(21px,2.700vw,36px)/1.15 Bricolage,sans-serif;letter-spacing:-.015em}.avant-apres li:last-child{border-bottom:1px solid var(--trait-p)}
 .avant-apres s{color:#66728a;font-weight:500;text-decoration:none;justify-self:start;background:linear-gradient(#a3262c,#a3262c) 0 56%/var(--barre,100%) 3px no-repeat}.avant-apres b{font-weight:700}
 
@@ -139,17 +135,10 @@ main{overflow-x:clip}.avant-apres{overflow:clip}
 .essai .debut{grid-area:debut}
 .essai .suite{grid-area:suite}
 /* Le logo et les deux couleurs restent accessibles dès le premier écran du simulateur. */
-.logo-panneau{padding:20px 22px;margin-bottom:22px;border-radius:22px;background:#f3f6fb;border:1px solid #dce4ef}
+.logo-panneau{padding:20px 22px;border-radius:22px;background:#f3f6fb;border:1px solid #dce4ef}
 .logo-choix{flex-wrap:wrap}
 .logo-panneau .logo-choix label{display:inline-flex;gap:10px;justify-content:center;min-height:50px;background:var(--or);border:0;color:#1c1206;font-size:17px}
-#logo-resultat{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:15px;margin-right:8px}
-#logo-mini{width:58px;height:58px;display:grid;place-items:center;border:2px solid;border-radius:14px}
-#logo-mini img{display:block;object-fit:contain}
 .logo-panneau .logo-choix label:hover{background:#eac47a}
-.nuancier{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid #d2dbe9}
-.nuancier .pipettes{gap:12px 20px}
-.nuancier .pipettes label{display:flex;align-items:center;margin:0;font-size:15px;cursor:pointer}
-.nuancier input{cursor:pointer}
 #restaurer{border:0;background:none;color:var(--nuit);font:600 15px Instrument,sans-serif;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-align:left;padding:0}
 .essai .suite{border-top:1px solid var(--trait-p);margin-top:0}
 .essai-cadeau{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
@@ -161,9 +150,6 @@ main{overflow-x:clip}.avant-apres{overflow:clip}
   .logo-panneau{padding:16px}
   .logo-panneau .logo-choix label{width:100%;padding-inline:10px}
   .logo-panneau .logo-choix button{padding:0;min-height:40px}
-  .nuancier .pipettes{gap:8px 12px}
-  .nuancier .pipettes label{gap:6px}
-  .nuancier .pipettes input{width:44px}
   .heros-mots .essai-cadeau{justify-content:center;margin-top:0}
 }
 .tel .info,#recap{overflow-wrap:anywhere}
@@ -262,11 +248,36 @@ html:has(#essai:target){scroll-behavior:auto}
 .essai .mots h2{font-size:clamp(34px,4.6vw,58px)}
 .essai .mots p{margin-top:12px}
 @media(max-width:940px){
-  .heros-mots .conf-logo{font-size:15px}
 }
 @media(max-width:560px){
-  .heros-mots .conf-logo{text-align:center}
-  .heros-mots .conf-logo a{display:block;padding:7px 0}
   .heros .agir{justify-content:center}
   .heros-mots .essai-cadeau{margin-top:4px}
 }
+/* Du logo à la carte : ce que Mycardy fait tout seul */
+.passage{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.passage li{position:relative;display:grid;align-content:start;gap:8px;justify-items:center;text-align:center;font-size:15px}
+.passage li+li::before{content:"";position:absolute;left:-23px;top:44px;width:9px;height:9px;border:solid var(--gris);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.passage .case{width:100%;max-width:132px;height:100px;border-radius:18px;background:#fff;border:1px solid #dce4ef;display:grid;place-items:center;overflow:hidden}
+.passage img{display:block;object-fit:contain}.passage #p-logo img{width:76px;height:76px;border-radius:12px}
+.passage .couleurs{display:flex;justify-content:center;align-items:center}
+.passage .couleurs i{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c9d1e0;background:var(--f)}.passage .couleurs i+i{background:var(--a);margin-left:-12px}
+.passage .mini{background:var(--f);border-color:#0002;grid-template-columns:repeat(3,18px);gap:6px 7px;align-content:center;justify-content:center}
+.passage .mini span{grid-column:1/-1}.passage .mini span img{width:32px;height:32px;border-radius:7px}
+.passage .mini i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--a)}.passage .mini i:nth-of-type(-n+4){background:var(--a)}
+.passage svg{display:block;color:#a3adbf}.passage #p-mini svg{width:30px;height:30px}.passage.vide .case{border-style:dashed;border-color:#c3ccda}
+@media(max-width:560px){.passage{gap:22px}.passage li{font-size:14px}.passage li+li::before{left:-17px;top:38px;width:7px;height:7px}.passage .case{height:86px}.passage #p-logo img{width:62px;height:62px}.passage .couleurs i{width:38px;height:38px}.passage .mini{grid-template-columns:repeat(3,15px);gap:5px}.passage .mini i{width:15px;height:15px}.passage .mini span img{width:28px;height:28px}}
+/* Étapes numérotées et couleurs à modifier */
+.reglages .etape,.programme h3.etape{display:flex;align-items:center;gap:12px;margin:34px 0 14px;font:700 21px/1.25 Bricolage,sans-serif;letter-spacing:-.01em}
+.debut>.etape:first-child{margin-top:0}.suite .programme h3.etape{margin-top:0}
+.etape i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--nuit);color:#fff;font:700 17px Bricolage,sans-serif}
+.nuancier{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nuancier label{display:flex;align-items:center;gap:12px;margin:0;min-height:68px;padding:10px 16px 10px 12px;border:1.5px solid #8390a8;border-radius:16px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+.nuancier label:hover{border-color:var(--nuit);background:#f3f6fb}.nuancier label:focus-within{outline:3px solid var(--or);outline-offset:2px}
+.nuancier input{flex:none;width:46px;height:46px;padding:0;border:1px solid #0003;border-radius:12px;background:none;cursor:pointer;overflow:hidden;outline:0}
+.nuancier input::-webkit-color-swatch-wrapper{padding:0}.nuancier input::-webkit-color-swatch{border:0}.nuancier input::-moz-color-swatch{border:0}
+.nuancier b{flex:1;font-weight:600;font-size:16px;line-height:1.25}
+.modifier{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}.modifier svg{flex:none}
+#restaurer{grid-column:1/-1;justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--encre);font:600 15px Instrument,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}#restaurer[hidden]{display:none}
+.reglages .deux fieldset{margin-top:0}
+@media(max-width:1180px) and (min-width:941px),(max-width:620px){.nuancier{grid-template-columns:1fr}}
+@media(max-width:940px){.reglages .etape,.programme h3.etape{font-size:19px;margin-top:28px}.reglages .deux fieldset+fieldset{margin-top:14px}}
