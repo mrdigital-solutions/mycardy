@@ -1,86 +1,101 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1f2f4a"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Great+Vibes&family=Montserrat:wght@500;600&display=swap"><link rel="stylesheet" href="commun.css"><title>Mycardy, gestion des commerces</title><link rel="stylesheet" href="essai.css"></head><body><main id="app"></main><script src="commun.js"></script><script src="qr.js"></script><script src="essai.js"></script><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eef2f8"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Great+Vibes&family=Montserrat:wght@500;600&display=swap"><link rel="stylesheet" href="commun.css"><title>Mycardy, gestion des commerces</title><link rel="stylesheet" href="essai.css"><link rel="stylesheet" href="gestion.css"></head><body><main id="app"></main><script src="commun.js"></script><script src="qr.js"></script><script src="essai.js"></script><script>
 const app=document.getElementById('app');let cle='';try{cle=localStorage.getItem('fid-cle')||sessionStorage.getItem('fid-cle')||''}catch{}
 const montrer=(...e)=>{app.replaceChildren(...e.flat().filter(Boolean));scrollTo(0,0)},appel=(c,b)=>api('/gestion/'+c,b,cle);
 const NEUF={nom:'',sous:'',slogan:'',fond:'#1f2f4a',accent:'#e0b35c',style:'elegant',motif:'etoile',tel:'',resa:'',insta:'',fb:'',regle:'',total:10,cadeaux:[[5,''],[10,'']]};
-function entree(m){const reste=h('input',{type:'checkbox',style:'width:22px;height:22px;min-height:0;flex:none;margin:0'}),i=h('input',{id:'cle',type:'password',autocomplete:'current-password'});montrer(h('h1',{},'Gestion des commerces'),h('form',{class:'carte',style:'margin-top:18px',onsubmit:e=>{e.preventDefault();cle=i.value.trim();try{sessionStorage.setItem('fid-cle',cle);if(reste.checked)localStorage.setItem('fid-cle',cle);else localStorage.removeItem('fid-cle')}catch{}liste()}},h('label',{for:'cle'},'Clé de gestion'),i,h('label',{style:'display:flex;align-items:center;gap:12px;margin-top:16px;cursor:pointer'},reste,h('span',{},'Rester connecté sur cet appareil')),h('p',{class:'err',role:'alert'},m||''),h('button',{class:'btn plein',type:'submit'},'Entrer')))}
-const etatAcces=a=>!a||a.etat==='offert'?'Accès offert, sans limite':a.etat==='abonne'?'Abonnement payé':a.etat==='essai'?"Essai jusqu'au "+dateFr(a.fin):(a.deja?'Abonnement terminé':'Essai terminé')+', appli bloquée'+(a.effacer<=new Date().toISOString().slice(0,10)?'. Données à supprimer':'');
-function demandesAccueil(){
-  const zone=h('section',{'aria-label':'Demandes d’essai',style:'margin:20px 0'});
-  async function charger(){
-    zone.replaceChildren(h('p',{role:'status'},'Chargement des demandes…'));
-    try{
-      const {demandes}=await appel('demandes');
-      const attente=demandes.filter(d=>!d.commerce),traitees=demandes.filter(d=>d.commerce);
-      const ligne=d=>h('button',{class:'cl',onclick:()=>voirDemande(d)},h('span',{},h('b',{},d.nom),
-        new Date(d.cree).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+(d.mail==='echec'?' · e-mail non envoyé':'')),h('span',{style:'margin-left:auto'},'Voir ›'));
-      zone.replaceChildren(...(attente.length?[h('h2',{class:'titre'},'À activer ('+attente.length+')'),...attente.map(ligne)]:[]),
-        h('h2',{class:'titre'},'Nouveaux commerces ('+traitees.length+')'),
-        ...(traitees.length?traitees.slice(0,5).map(ligne):[h('p',{class:'petit'},'Aucun pour le moment.')]),
-        lien('Actualiser',charger));
-      if(traitees.length>5)zone.append(h('details',{},h('summary',{},'Voir les plus anciens ('+(traitees.length-5)+')'),traitees.slice(5).map(ligne)));
-    }catch(e){zone.replaceChildren(h('p',{role:'alert'},'Demandes indisponibles. '+e.message),lien('Réessayer',charger))}
-  }
-  charger();return zone;
-}
-async function voirDemande(d){
-  try{
-    const r=await appel('demande',{id:d.id}),c=r.carte,p=r.contact;
-    const err=h('p',{class:'err',role:'alert'});
-    const fichier=btn('Télécharger le logo original',async()=>{
-      try{
-        const {fichier,ext}=await appel('demande/logo',{id:d.id});
-        const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(fichier),v=>v.charCodeAt(0))],{type:'application/octet-stream'}));
-        h('a',{href:u,download:'logo-'+d.id+'.'+ext}).click();setTimeout(()=>URL.revokeObjectURL(u),30000);
-      }catch(e){err.textContent=e.message}
-    });
-    const activer=btn('Créer et activer ce commerce',async()=>{
-      if(!confirm('Activer les 30 jours de '+c.nom+' maintenant ? Son code s’affichera ensuite.'))return;
-      try{
-        const resultat=await appel('demande/activer',{id:d.id});
-        montrerCode(resultat.code,c.nom,p,resultat.mail);
-      }catch(e){err.textContent=e.message+' Actualisez la liste avant de réessayer.'}
-    },true);
-    const retirer=btn('Supprimer la demande',async()=>{
-      if(!confirm('Effacer les coordonnées et le logo de cette demande ? C’est définitif. Un commerce déjà créé reste actif.'))return;
-      try{await appel('demande/supprimer',{id:d.id});await liste()}catch(e){err.textContent=e.message}
-    });
-    montrer(lien('Retour',liste),h('h1',{},c.nom),
-      h('div',{class:'carte',style:'margin-top:16px;overflow-wrap:anywhere'},
-        h('h2',{class:'titre'},p.prenom+' '+p.nom),
-        h('p',{},h('a',{class:'lien',href:'tel:'+p.tel.replace(/[^+0-9]/g,'')},p.tel)),
-        h('p',{},h('a',{class:'lien',href:'mailto:'+encodeURIComponent(p.email).replace('%40','@')},p.email)),
-        h('p',{class:'petit'},'Demande du '+new Date(d.cree).toLocaleString('fr-FR'))),
-      h('div',{class:'carte',style:'margin-top:14px'},apercuEssai(c,r.logo),detailsEssai(c),
-        h('p',{class:'petit',style:'margin-top:14px'},'Fond '+c.fond+' · Tampons '+c.accent+' · '+({etoile:'Étoile',lotus:'Lotus',coeur:'Cœur',coche:'Coche'})[c.motif]+' · '+(c.style==='moderne'?'Moderne':'Élégant')),
-        r.format&&h('div',{class:'act'},fichier)),
-      h('p',{class:'petit',style:'margin-top:14px'},'Ces coordonnées restent privées. Une demande non activée est effacée après 30 jours.'),
-      r.commerce&&h('p',{class:r.mail==='echec'?'err':'petit',style:'margin-top:14px'},{envoye:'E-mail envoyé avec le code.',echec:'E-mail non envoyé. Vérifiez l’adresse, ou donnez un nouveau code.'}[r.mail]||'Aucun e-mail envoyé pour ce commerce.'),
-      err,h('div',{class:'act'},r.commerce?btn(r.mailPret?'Envoyer un nouveau code par e-mail':'Créer un nouveau code',async()=>{
-        if(!confirm('Créer un nouveau code pour '+c.nom+' ? L’ancien ne marchera plus et ses téléphones seront déconnectés. Ses cartes ne changent pas.'))return;
-        try{const x=await appel('demande/code',{id:d.id});montrerCode(x.code,c.nom,p,x.mail)}catch(e){err.textContent=e.message}
-      },true):activer,retirer));
-  }catch(e){toast(e.message)}
-}
-
-async function liste(){theme(NEUF);if(!cle)return entree();try{const r=await appel('liste');montrer(h('h1',{},'Gestion'),demandesAccueil(),h('h2',{class:'titre'},'Commerces'),h('p',{class:'petit centre',style:'margin-bottom:16px'},r.wallet?'Google Wallet est branché.':'Google Wallet n\'est pas encore branché.'),r.commerces.map(c=>h('button',{class:'cl',onclick:()=>editer(c)},h('span',{},h('b',{},(c.nom+' '+c.sous).trim()),c.actif?etatAcces(c.acces):'Suspendu'),h('span',{class:'n'},pl(c.nb,'carte')))),h('div',{class:'act'},btn('Ajouter un commerce',()=>editer(),true)),h('div',{class:'centre'},lien('Se déconnecter de cet appareil',()=>{try{localStorage.removeItem('fid-cle');sessionStorage.removeItem('fid-cle')}catch{}cle='';entree()})))}catch(e){entree(e.message)}}
+const ICONES={loupe:S('0 0 24 24','<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>'),wa:S('0 0 24 24','<path d="M4 20l1.200-4A8.200 8.200 0 1 1 8.300 19z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500"/>'),mail:S('0 0 24 24','<rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="m3.500 7 8.500 6.500L20.500 7"/>')};
+// M : tout ce que le serveur connaît. Le bouton retour du téléphone ramène à l'écran précédent.
+let M={commerces:[],demandes:[]},pile=[],ecran=liste,filtre='',cherche='';
+const vers=f=>{pile.push(ecran);history.pushState(1,'');ecran=f;f()},retour=()=>pile.length?history.back():accueil();
+addEventListener('popstate',()=>{if(!cle)return;ecran=pile.pop()||liste;ecran()});
+async function charger(){const [r,d]=await Promise.all([appel('liste'),appel('demandes')]);M={...r,...d,commerces:r.commerces.reverse()};for(const c of M.commerces)c.d=M.demandes.find(d=>d.commerce===c.id)}
+async function accueil(){
+  if(!cle)return entree();pile=[];ecran=liste;
+  try{await charger();liste()}catch(e){if(e.code==='connexion')return entree(e.message);montrer(h('div',{class:'seul',style:'padding-top:60px'},h('div',{class:'carte'},h('h1',{},'Gestion'),h('p',{role:'alert',style:'margin-top:10px'},e.message),h('div',{class:'act'},btn('Réessayer',accueil,true)))))}}
+function entree(m){
+  const reste=h('input',{type:'checkbox',style:'width:22px;height:22px;min-height:0;flex:none;margin:0'}),i=h('input',{id:'cle',type:'password',autocomplete:'current-password'});
+  montrer(h('div',{class:'seul',style:'padding-top:48px'},h('div',{class:'haut',style:'padding-top:0'},h('img',{src:'icone-192.png',alt:''}),h('div',{class:'qui'},'Mycardy',h('small',{},'Gestion des commerces'))),h('form',{class:'carte',onsubmit:e=>{e.preventDefault();cle=i.value.trim();try{sessionStorage.setItem('fid-cle',cle);if(reste.checked)localStorage.setItem('fid-cle',cle);else localStorage.removeItem('fid-cle')}catch{}accueil()}},h('label',{for:'cle',style:'margin-top:0'},'Clé de gestion'),i,h('label',{style:'display:flex;align-items:center;gap:12px;margin:16px 0;cursor:pointer'},reste,h('span',{},'Rester connecté sur cet appareil')),m&&h('p',{class:'err',role:'alert',style:'margin-bottom:12px'},m),h('button',{class:'btn plein',type:'submit'},'Entrer'))))}
+const aujourdhui=()=>new Date().toISOString().slice(0,10),nomDe=c=>(c.nom+' '+(c.sous||'')).trim();
+const etatAcces=a=>!a||a.etat==='offert'?'Accès offert, sans limite':a.etat==='abonne'?'Abonnement payé':a.etat==='essai'?(a.jours?'Essai, encore '+pl(a.jours,'jour'):'Essai, dernier jour'):(a.deja?'Abonnement terminé':'Essai terminé')+', appli bloquée'+(a.effacer<=aujourdhui()?'. Données à supprimer':'');
+const badge=c=>h('span',{class:'etat '+(c.actif?c.acces?.etat||'offert':'stop')},c.actif?etatAcces(c.acces):'Accès suspendu');
+const vignette=(c,grande)=>{const v=h('span',{class:'vign'+(grande?' grande':''),'aria-hidden':'true',style:'background:'+(c.fond||'#1f2f4a')+';color:'+(c.accent||'#e0b35c')});if(c.logo)v.append(h('img',{src:c.logo,alt:'',loading:'lazy'}));else v.innerHTML=MOTIFS[c.motif]||MOTIFS.etoile;return v};
+const quand=t=>new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+const ligne=(c,sous,suite,grave)=>h('button',{class:'cl'+(grave?' grave':''),type:'button',onclick:()=>vers(()=>fiche(c.id,c.demande))},vignette(c),h('span',{class:'corps'},h('b',{},nomDe(c)),sous),suite);
+// Ce qui attend une action, le plus urgent d'abord
+function aFaire(){
+  const l=M.demandes.filter(d=>!d.commerce).map(d=>[0,{...d.carte,nom:d.nom,demande:d},'À activer, demandé le '+quand(d.cree),true]);
+  for(const c of M.commerces){const a=c.acces||{};
+    if(c.d?.mail==='echec')l.push([1,c,'E-mail non parti : donnez-lui son code',true]);
+    if(!c.actif)continue;
+    if(a.etat==='essai'&&a.jours<=5)l.push([2,c,a.jours?'Son essai finit dans '+pl(a.jours,'jour'):'Son essai finit aujourd’hui']);
+    if(a.etat==='fini')l.push(a.effacer<=aujourdhui()?[4,c,etatAcces(a),true]:[3,c,etatAcces(a)+'. À relancer'])}
+  return l.sort((a,b)=>a[0]-b[0])}
+const GROUPES=[['essai','En essai'],['abonne','Abonnés'],['offert','Offerts'],['fini','Bloqués']],groupe=c=>c.actif?c.acces?.etat||'offert':'fini';
+// Une carte longue est réduite pour tenir dans le téléphone, toujours de la même taille
+const ajuster=()=>{const t=document.querySelector('.vue .mc-tel'),i=t?.firstElementChild;if(!i)return;i.style.cssText='margin:0 auto';const s=getComputedStyle(t),place=t.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom);if(i.offsetHeight>place){const h=i.offsetHeight;i.style.width=i.offsetWidth+'px';i.style.zoom=place/h}};
+document.fonts?.ready.then(ajuster);
+function liste(){
+  ecran=liste;const faire=aFaire(),lignes=faire.map(([,c,t,g])=>ligne(c,t,h('span',{class:'n','aria-hidden':'true'},'›'),g)),zone=h('div',{class:'liste'}),titre=h('h2',{}),total=M.commerces.reduce((n,c)=>n+c.nb,0);
+  const net=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const remplir=()=>{const q=net(cherche.trim()),l=M.commerces.filter(c=>(q||!filtre||groupe(c)===filtre)&&(!q||net(nomDe(c)+' '+(c.d?c.d.contact.prenom+' '+c.d.contact.nom+' '+c.d.contact.tel.replace(/\D/g,''):'')).includes(q)));
+    const enCours=!!cherche.trim();comptes.hidden=faireBloc.hidden=enCours;
+    titre.textContent=enCours?pl(l.length,'résultat'):(filtre?GROUPES.find(g=>g[0]===filtre)[1]:'Tous les commerces')+' ('+l.length+')';
+    for(const b of comptes.children)b.setAttribute('aria-pressed',b.dataset.g===filtre);
+    zone.replaceChildren(...l.map(c=>ligne(c,[c.d&&h('span',{},c.d.contact.prenom+' '+c.d.contact.nom),c.d&&h('br'),badge(c)],h('span',{class:'n'},pl(c.nb,'carte')))));
+    if(!l.length)zone.append(h('p',{class:'vide'},enCours?'Aucun commerce trouvé.':M.commerces.length?'Aucun commerce ici.':'Aucun commerce pour le moment.'))};
+  const comptes=h('div',{class:'compte',role:'group','aria-label':'Filtrer les commerces'},GROUPES.map(([g,t])=>h('button',{type:'button','data-g':g,onclick:()=>{filtre=filtre===g?'':g;remplir()}},h('b',{},M.commerces.filter(c=>groupe(c)===g).length),t)));
+  const faireBloc=h('section',{class:'bloc afaire'},h('h2',{},'À faire'+(faire.length?' ('+faire.length+')':'')),faire.length?h('div',{class:'liste'},lignes.slice(0,6)):h('p',{class:'vide'},'Rien à faire pour le moment.'),lignes.length>6&&h('details',{style:'margin-top:12px'},h('summary',{class:'lien'},'Voir les autres ('+(lignes.length-6)+')'),h('div',{class:'liste',style:'margin-top:8px'},lignes.slice(6))));
+  montrer(h('header',{class:'haut'},h('img',{src:'icone-192.png',alt:''}),h('div',{class:'qui'},'Gestion Mycardy',h('small',{},pl(M.commerces.length,'commerce')+', '+pl(total,'carte')+' de clients')),btn('Actualiser',async()=>{await accueil();toast('À jour')}),btn('Ajouter un commerce',()=>vers(()=>editer()),true)),
+    h('div',{class:'cherche'},svg(ICONES.loupe,'ico'),h('input',{type:'search',value:cherche,placeholder:'Chercher un commerce, un nom, un numéro','aria-label':'Chercher un commerce',oninput:e=>{cherche=e.target.value;remplir()}})),
+    comptes,faireBloc,h('section',{},titre,zone),
+    h('p',{class:'petit centre',style:'margin-top:26px'},M.wallet?'Google Wallet est branché.':'Google Wallet n’est pas encore branché.'),h('div',{class:'centre'},lien('Se déconnecter de cet appareil',()=>{try{localStorage.removeItem('fid-cle');sessionStorage.removeItem('fid-cle')}catch{}cle='';entree()})));
+  remplir()}
 const numero=t=>{const n=t.replace(/[^+0-9]/g,'');return n.startsWith('+')?n.slice(1):n.startsWith('00')?n.slice(2):n.replace(/^0/,'33')};
-const montrerCode=(c,nom,p,mail)=>montrer(h('h1',{},nom),h('div',{class:'carte',style:'margin-top:18px'},h('p',{},"Code d'accès à donner au commerçant. Il ne sera plus affiché ensuite."),h('p',{class:'code'},c),mail===true&&h('p',{},'Il vient aussi de partir par e-mail à '+p.email+'.'),mail===false&&h('p',{class:'err'},'L’e-mail n’est pas parti. Envoyez le code par WhatsApp.'),h('p',{class:'petit'},'Le commerçant ouvre '+new URL('pro.html',location.href).href+' et tape ce code une fois.'),p&&h('div',{class:'act'},h('a',{class:'btn or',target:'_blank',rel:'noopener',href:'https://wa.me/'+numero(p.tel)+'?text='+encodeURIComponent('Bonjour '+p.prenom+', voici votre code Mycardy pour '+nom+'.\n\nOuvrez '+new URL('pro.html',location.href).href+' et tapez ce code une seule fois : '+c+'\n\nGardez ce code pour vous.')},'Envoyer à '+p.prenom+' par WhatsApp')),h('div',{class:'act'},btn('Copier',async()=>{try{await navigator.clipboard.writeText(c);toast('Code copié')}catch{toast('Copie impossible, notez le code')}}),btn('Terminé',liste,true))));
+const montrerCode=(c,nom,p,mail)=>montrer(h('div',{class:'seul',style:'padding-top:28px'},h('h1',{},nom),h('div',{class:'carte',style:'margin-top:18px'},h('p',{},"Code d'accès à donner au commerçant. Il ne sera plus affiché ensuite."),h('p',{class:'code'},c),mail===true&&h('p',{},'Il vient aussi de partir par e-mail à '+p.email+'.'),mail===false&&h('p',{class:'err'},'L’e-mail n’est pas parti. Envoyez le code par WhatsApp.'),h('p',{class:'petit'},'Le commerçant ouvre '+new URL('pro.html',location.href).href+' et tape ce code une fois.'),p&&h('div',{class:'act'},h('a',{class:'btn or',target:'_blank',rel:'noopener',href:'https://wa.me/'+numero(p.tel)+'?text='+encodeURIComponent('Bonjour '+p.prenom+', voici votre code Mycardy pour '+nom+'.\n\nOuvrez '+new URL('pro.html',location.href).href+' et tapez ce code une seule fois : '+c+'\n\nGardez ce code pour vous.')},'Envoyer à '+p.prenom+' par WhatsApp')),h('div',{class:'act'},btn('Copier',async()=>{try{await navigator.clipboard.writeText(c);toast('Code copié')}catch{toast('Copie impossible, notez le code')}}),btn('Terminé',accueil,true)))));
+// Les cartes que le commerçant a créées. Noms de famille et numéros restent dans son téléphone : on n'a que les prénoms.
+function sesCartes(c){
+  const zone=h('div',{},h('p',{class:'petit',role:'status',style:'margin:0'},'Chargement…')),bloc=h('div',{class:'carte'},h('h2',{},'Les cartes de ses clients ('+c.nb+')'),zone);
+  const rang=k=>{const g=aRemettre(k).length;return h('div',{class:'rangc'},h('span',{},h('b',{},k.prenom),g?h('span',{class:'cad'},g>1?g+' cadeaux à offrir':'Cadeau à offrir'):k.maj?'Dernière visite le '+dateFr(k.maj):'Pas encore de visite'),h('span',{class:'n'},k.n+' / '+k.total))};
+  const lireCartes=async()=>{try{const l=(await appel('copie',{id:c.id})).cartes.sort((a,b)=>(b.maj||b.cree||'').localeCompare(a.maj||a.cree||''));
+    zone.replaceChildren(...(l.length?[...l.slice(0,8).map(rang),l.length>8&&h('details',{},h('summary',{class:'lien'},l.length===9?'Voir l’autre carte':'Voir les '+(l.length-8)+' autres'),l.slice(8).map(rang)),h('p',{class:'petit'},'Les noms de famille et les numéros de ses clients restent dans son téléphone.')].filter(Boolean):[h('p',{class:'petit',style:'margin:0'},'Aucune carte créée pour le moment.')]))}
+    catch(e){zone.replaceChildren(h('p',{role:'alert'},e.message),lien('Réessayer',lireCartes))}};
+  lireCartes();return bloc}
+// Une seule fiche par commerce : contact, accès, code et carte. Sans commerce, c'est une demande à activer.
+async function fiche(id,d){
+  const ici=ecran,c0=M.commerces.find(c=>c.id===id);d=c0?c0.d:M.demandes.find(x=>x.id===d?.id);let logo=c0?.logo,c=c0;
+  if(!c){if(!d)return accueil();try{const r=await appel('demande',{id:d.id});if(ecran!==ici)return;c={...r.carte};logo=r.logo}catch(e){toast(e.message);return retour()}}
+  const a=c.acces||{},p=d?.contact,tel=p?.tel||c.tel||'',err=h('p',{class:'err',role:'alert'}),essayer=f=>async()=>{err.textContent='';try{await f()}catch(e){err.textContent=e.message;err.scrollIntoView({block:'center'})}},relire=async t=>{await charger();fiche(id,d);toast(t)};
+  const relance=c0?.actif&&(a.etat==='fini'||a.etat==='essai'&&a.jours<=5),mot=p?'Bonjour '+p.prenom+(relance?', votre essai Mycardy pour '+c.nom+(a.etat==='fini'?' est terminé.':' se termine '+(a.jours?'dans '+pl(a.jours,'jour'):'aujourd’hui')+'.')+' Vos cartes sont toujours là. Souhaitez-vous continuer ? C’est 9,99 € par mois ou 99 € par an.':', '):'Bonjour, ';
+  const nouveau=essayer(async()=>{if(!confirm('Créer un nouveau code pour '+c.nom+' ? L’ancien ne marchera plus et ses téléphones seront déconnectés. Ses cartes ne changent pas.'))return;const x=await appel(d?'demande/code':'code',{id:d?d.id:id});montrerCode(x.code,c.nom,p,x.mail??undefined)});
+  setTimeout(()=>{ajuster();for(const i of document.querySelectorAll('.vue img'))i.onload=ajuster});
+  montrer(lien('‹ Retour',retour),h('div',{class:'tete'},vignette({...c,logo},true),h('div',{},h('h1',{},nomDe(c)),c0?badge(c):h('span',{class:'etat fini'},'À activer'))),err,h('div',{class:'fiche'},
+    h('div',{class:'vue'},apercuEssai(c,logo)),
+    h('div',{class:'cote'},
+      !c0&&h('div',{class:'carte'},h('h2',{},'Ouvrir son essai'),h('p',{},'Ses 30 jours commencent quand vous l’activez.'),h('div',{class:'act'},btn('Créer et activer ce commerce',essayer(async()=>{if(!confirm('Activer les 30 jours de '+c.nom+' maintenant ? Son code s’affichera ensuite.'))return;const r=await appel('demande/activer',{id:d.id});montrerCode(r.code,c.nom,p,r.mail??undefined)}),true))),
+      h('div',{class:'carte coord'},h('h2',{},p?p.prenom+' '+p.nom:'Contact'),tel||p?[h('p',{},tel),p&&h('p',{},p.email),p&&h('p',{class:'petit'},'Inscription le '+quand(d.cree)),h('div',{class:'trio'},tel&&h('a',{class:'btn',href:'tel:'+tel.replace(/[^+0-9]/g,'')},svg(RESEAUX.tel,'ico'),'Appeler'),tel&&h('a',{class:'btn',target:'_blank',rel:'noopener',href:'https://wa.me/'+numero(tel)+'?text='+encodeURIComponent(mot)},svg(ICONES.wa,'ico'),relance?'Relancer':'WhatsApp'),p&&h('a',{class:'btn',href:'mailto:'+encodeURIComponent(p.email).replace('%40','@')},svg(ICONES.mail,'ico'),'E-mail')),relance&&h('p',{class:'petit'},'« Relancer » ouvre WhatsApp avec un message déjà écrit. Rien ne part sans vous.')]:h('p',{class:'petit',style:'margin:0'},'Aucun numéro enregistré. Vous pouvez l’ajouter dans « Modifier la carte ».')),
+      c0&&h('div',{class:'carte'},h('h2',{},'Son abonnement'),h('p',{class:'gros '+(c.actif?a.etat:'stop')},{abonne:'Abonné',essai:'En essai gratuit',offert:'Accès offert',fini:a.deja?'Abonnement terminé':'Essai terminé'}[a.etat]),h('p',{},{abonne:'Il paie son abonnement. Le détail des paiements est dans Stripe.',essai:'Pas encore abonné. '+(a.jours?'Encore '+pl(a.jours,'jour'):'Dernier jour')+', jusqu’au '+dateFr(a.fin)+'.',offert:'Il utilise Mycardy sans payer et sans limite de temps.',fini:'Son application est bloquée. Elle se débloque dès qu’il s’abonne.'+(a.effacer?a.effacer<=aujourdhui()?' Données à supprimer.':' Ses cartes sont gardées jusqu’au '+dateFr(a.effacer)+'.':'')}[a.etat]),a.etat==='essai'&&h('div',{class:'jauge',role:'presentation'},h('i',{style:'width:'+Math.min(100,Math.max(3,a.jours/30*100))+'%'})),
+        a.etat!=='abonne'&&h('div',{class:'paire'},[[a.etat==='offert'?'Commencer un essai de 30 jours':"Ajouter 30 jours d'essai",false],...(a.etat==='offert'?[]:[['Offrir l\'accès sans limite',true]])].map(([t,offert])=>btn(t,essayer(async()=>{if(!confirm(t+' à '+c.nom+' ?'))return;await appel('essai',{id,offert});await relire('Enregistré')}))))),
+      c0&&sesCartes(c0),
+      c0&&h('div',{class:'carte'},h('h2',{},'Code d’accès'),h('p',{},d?{envoye:'Son code est parti par e-mail.',echec:'L’e-mail avec son code n’est pas parti. Vérifiez son adresse, ou donnez-lui un nouveau code.'}[d.mail]||'Aucun e-mail envoyé pour ce commerce.':'Il a perdu son code ? Donnez-lui-en un nouveau.'),h('div',{class:'act'},btn(d&&M.mailPret?'Envoyer un nouveau code par e-mail':'Créer un nouveau code',nouveau))),
+      h('div',{class:'carte'},h('h2',{},'Modèle et cadeaux'),detailsEssai(c),h('p',{class:'petit',style:'margin-top:12px'},'Fond '+c.fond+', tampons '+c.accent),(c0||d?.format)&&h('div',{class:'act'},c0&&btn('Modifier la carte',()=>vers(()=>editer(M.commerces.find(x=>x.id===id)))),d?.format&&btn('Télécharger le logo original',essayer(async()=>{const {fichier,ext}=await appel('demande/logo',{id:d.id}),u=URL.createObjectURL(new Blob([Uint8Array.from(atob(fichier),v=>v.charCodeAt(0))],{type:'application/octet-stream'}));h('a',{href:u,download:'logo-'+d.id+'.'+ext}).click();setTimeout(()=>URL.revokeObjectURL(u),30000)})))),
+      h('div',{class:'carte'},h('h2',{},c0?'Suspendre ou supprimer':'Supprimer'),!c0&&h('p',{class:'petit',style:'margin:0'},'Une demande non activée est effacée toute seule après 30 jours.'),h('div',{class:c0?'paire':'act'},
+        c0&&btn(c.actif?"Suspendre l'accès":"Rétablir l'accès",essayer(async()=>{if(c.actif&&!confirm('Le commerçant ne pourra plus ajouter de tampons. Continuer ?'))return;await appel('actif',{id,actif:!c.actif});await relire(c.actif?'Accès suspendu':'Accès rétabli')})),
+        c0?btn('Supprimer ce commerce',()=>vers(()=>supprimer(c,d))):btn('Supprimer la demande',essayer(async()=>{if(!confirm('Effacer les coordonnées et le logo de cette demande ? C’est définitif.'))return;await appel('demande/supprimer',{id:d.id});await accueil();toast('Demande supprimée')}))))))) }
 function editer(c){
   const v={...NEUF,...c},ch={};let logo=null;const err=h('p',{class:'err',role:'alert'}),z=(k,l,at={})=>[h('label',{for:'x'+k},l),ch[k]=h('input',{id:'x'+k,value:v[k],...at})],choix=(k,l,o)=>[h('label',{for:'x'+k},l),ch[k]=h('select',{id:'x'+k},Object.entries(o).map(([a,b])=>h('option',{value:a,selected:v[k]===a},b)))];
   const pals=[0,1,2].map(i=>[h('input',{type:'number','aria-label':'Tampons du cadeau '+(i+1),value:v.cadeaux[i]?.[0]??''}),h('input',{maxlength:60,'aria-label':'Cadeau '+(i+1),value:v.cadeaux[i]?.[1]??''})]);
-  const coul=h('div',{style:'margin-top:10px'}),fic=h('input',{id:'xlogo',type:'file',accept:'image/*',onchange:async e=>{const f=e.target.files[0];if(!f)return;try{logo=await logoCarre(f);const k=await couleursLogo(logo);if(k){const poser=()=>{ch.fond.value=k.fond;ch.accent.value=k.accent;toast('Couleurs du logo appliquées')};if(c)coul.replaceChildren(btn('Prendre les couleurs du logo',poser));else poser()}}catch{toast("Cette image n'est pas lisible.")}}});
-  montrer(lien('Retour',liste),h('form',{class:'carte',novalidate:true,onsubmit:async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;const o=Object.fromEntries(Object.entries(ch).map(([k,x])=>[k,x.value]));o.total=+o.total;o.cadeaux=pals.filter(([a,b])=>a.value||b.value.trim()).map(([a,b])=>[+a.value,b.value]);try{const r=await appel('enregistrer',{id:c?.id,commerce:o,logo});if(r.code)montrerCode(r.code,o.nom);else{await liste();toast('Enregistré')}}catch(x){err.textContent=x.message}b.disabled=false}},
-    h('h2',{class:'titre'},c?'Modifier le commerce':'Nouveau commerce'),z('nom','Nom',{maxlength:30}),z('sous','Deuxième ligne (facultatif)',{maxlength:30}),z('slogan','Phrase sous le nom (facultatif)',{maxlength:45}),h('div',{class:'duo'},h('div',{},z('fond','Couleur de fond',{type:'color'})),h('div',{},z('accent','Couleur des tampons',{type:'color'}))),choix('style','Style',{elegant:'Élégant',moderne:'Moderne'}),choix('motif','Dessin du tampon',{etoile:'Étoile',lotus:'Lotus',coeur:'Cœur',coche:'Coche'}),h('label',{for:'xlogo'},'Logo (facultatif)'),fic,coul,
-    z('tel','Téléphone',{type:'tel'}),z('resa','Lien de réservation',{type:'url',placeholder:'https://'}),z('insta','Lien Instagram',{type:'url',placeholder:'https://'}),z('fb','Lien Facebook',{type:'url',placeholder:'https://'}),z('regle','Règle et exclusions (facultatif)',{maxlength:90,placeholder:'Ex. 1 tampon par visite, hors promotions'}),z('total','Nombre de tampons',{type:'number'}),h('p',{class:'lab'},'Cadeaux (nombre de tampons, puis cadeau)'),pals.map(x=>h('div',{class:'pal'},x)),err,h('button',{class:'btn plein',type:'submit'},c?'Enregistrer':'Créer le commerce')),
-    c&&c.acces?.etat!=='abonne'&&h('div',{class:'carte',style:'margin-top:14px'},h('h2',{class:'titre'},'Essai et abonnement'),h('p',{},etatAcces(c.acces)+'.'),h('div',{class:'act'},[[c.acces?.etat==='offert'?'Commencer un essai de 30 jours':"Ajouter 30 jours d'essai",false],...(c.acces?.etat==='offert'?[]:[['Offrir l\'accès sans limite',true]])].map(([t,offert])=>btn(t,async()=>{if(confirm(t+' à '+c.nom+' ?'))try{await appel('essai',{id:c.id,offert});await liste();toast('Enregistré')}catch(e){toast(e.message)}})))),
-    c&&h('div',{class:'act'},btn('Donner un nouveau code',async()=>{if(confirm("L'ancien code ne marchera plus et les téléphones connectés seront déconnectés. Continuer ?"))try{montrerCode((await appel('code',{id:c.id})).code,c.nom)}catch(e){toast(e.message)}}),btn(c.actif?"Suspendre l'accès":"Rétablir l'accès",async()=>{if(!c.actif||confirm('Le commerçant ne pourra plus ajouter de tampons. Continuer ?'))try{await appel('actif',{id:c.id,actif:!c.actif});await liste()}catch(e){toast(e.message)}}),btn('Supprimer ce commerce',()=>supprimer(c))))}
-function supprimer(c){
+  const coul=h('div',{style:'margin-top:10px'}),fic=h('input',{id:'xlogo',type:'file',accept:'image/*',onchange:async e=>{const f=e.target.files[0];if(!f)return;try{logo=await logoCarre(f);const k=await couleursLogo(logo);if(k){const poser=()=>{ch.fond.value=k.fond;ch.accent.value=k.accent;toast('Couleurs du logo appliquées');dessiner()};if(c)coul.replaceChildren(btn('Prendre les couleurs du logo',poser));else poser()}dessiner()}catch{toast("Cette image n'est pas lisible.")}}});
+  const vue=h('div',{class:'vue'}),lireForme=()=>{const o=Object.fromEntries(Object.entries(ch).map(([k,x])=>[k,x.value]));o.total=+o.total;o.cadeaux=pals.filter(([a,b])=>a.value||b.value.trim()).map(([a,b])=>[+a.value,b.value]);return o};
+  const dessiner=()=>{const o=lireForme();try{o.total=Math.min(15,Math.max(2,o.total||10));o.cadeaux=o.cadeaux.filter(x=>x[0]>0).sort((a,b)=>a[0]-b[0]);if(!o.cadeaux.length)o.cadeaux=[[o.total,'']];vue.replaceChildren(apercuEssai(o,logo||c?.logo));ajuster();for(const i of vue.querySelectorAll('img'))i.onload=ajuster}catch{}};
+  montrer(lien('‹ Retour',retour),h('div',{class:'fiche edition'},vue,h('form',{class:'carte',novalidate:true,oninput:dessiner,onsubmit:async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;const o=lireForme();try{const r=await appel('enregistrer',{id:c?.id,commerce:o,logo});if(r.code)montrerCode(r.code,o.nom);else{await charger();retour();toast('Enregistré')}}catch(x){err.textContent=x.message}b.disabled=false}},
+    h('h2',{},c?'Modifier la carte':'Nouveau commerce'),z('nom','Nom',{maxlength:30}),z('sous','Deuxième ligne (facultatif)',{maxlength:30}),z('slogan','Phrase sous le nom (facultatif)',{maxlength:45}),h('div',{class:'duo'},h('div',{},z('fond','Couleur de fond',{type:'color'})),h('div',{},z('accent','Couleur des tampons',{type:'color'}))),choix('style','Style',{elegant:'Élégant',moderne:'Moderne'}),choix('motif','Dessin du tampon',{etoile:'Étoile',lotus:'Lotus',coeur:'Cœur',coche:'Coche'}),h('label',{for:'xlogo'},'Logo (facultatif)'),fic,coul,
+    z('tel','Téléphone',{type:'tel'}),z('resa','Lien de réservation',{type:'url',placeholder:'https://'}),z('insta','Lien Instagram',{type:'url',placeholder:'https://'}),z('fb','Lien Facebook',{type:'url',placeholder:'https://'}),z('regle','Règle et exclusions (facultatif)',{maxlength:90,placeholder:'Ex. 1 tampon par visite, hors promotions'}),z('total','Nombre de tampons',{type:'number'}),h('p',{class:'lab'},'Cadeaux (nombre de tampons, puis cadeau)'),pals.map(x=>h('div',{class:'pal'},x)),err,h('button',{class:'btn plein',type:'submit'},c?'Enregistrer':'Créer le commerce'))));dessiner()}
+function supprimer(c,d){
   const nom=(c.nom+' '+c.sous).trim(),i=h('input',{id:'nomsup',autocomplete:'off',autocapitalize:'off',oninput:()=>{b.disabled=norme(i.value)!==norme(c.nom)}}),err=h('p',{class:'err',role:'alert'}),norme=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
   const b=h('button',{class:'btn danger',type:'submit',disabled:true},'Supprimer définitivement');
-  montrer(lien('Retour',()=>editer(c)),h('form',{class:'carte',onsubmit:async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;try{const r=await appel('supprimer',{id:c.id,nom:i.value});await liste();toast(nom+' supprimé, avec '+pl(r.cartes,'carte'))}catch(x){err.textContent=x.message;b.disabled=false}}},
-    h('h2',{class:'titre'},'Supprimer '+nom),h('p',{},'Le commerce, son logo, '+(c.nb?'ses '+pl(c.nb,'carte')+' et leurs tampons':'et ses réglages')+' seront effacés. Les clients ne pourront plus ouvrir leur carte. '),h('p',{style:'margin-top:10px;font-weight:600'},'On ne peut pas revenir en arrière.'),
+  montrer(h('div',{class:'seul'},lien('‹ Retour',retour),h('form',{class:'carte',onsubmit:async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;try{const r=await appel('supprimer',{id:c.id,nom:i.value});if(d)await appel('demande/supprimer',{id:d.id}).catch(()=>{});await accueil();toast(nom+' supprimé, avec '+pl(r.cartes,'carte'))}catch(x){err.textContent=x.message;b.disabled=false}}},
+    h('h2',{class:'titre'},'Supprimer '+nom),h('p',{},'Le commerce, son logo, '+(c.nb?'ses '+pl(c.nb,'carte')+' et leurs tampons':'ses réglages')+(d?' et les coordonnées du commerçant':'')+' seront effacés. Les clients ne pourront plus ouvrir leur carte. '),h('p',{style:'margin-top:10px;font-weight:600'},'On ne peut pas revenir en arrière.'),
     c.acces?.effacer&&h('p',{class:'petit'},c.acces.effacer>new Date().toISOString().slice(0,10)?'Vos conditions de vente prévoient de garder les données jusqu\'au '+dateFr(c.acces.effacer)+', sauf si le commerçant demande la suppression avant.':'Le délai de 30 jours prévu dans vos conditions de vente est passé.'),
     c.nb>0&&h('div',{class:'act'},btn('Télécharger une copie avant',async()=>{try{const q=s=>{s=String(s??'');return'"'+(/^[=+\-@]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"'},r=await appel('copie',{id:c.id}),t=[['Prénom','Tampons','Sur','Dernière visite','Créée le','Cadeaux'],...r.cartes.map(k=>[k.prenom,k.n,k.total,dateFr(k.maj),dateFr(k.cree),k.cadeaux.map(x=>x[0]+' : '+x[1]).join(', ')])].map(l=>l.map(q).join(';')).join('\r\n');h('a',{href:URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'})),download:'mycardy-'+c.id+'.csv'}).click();toast('Copie enregistrée dans les téléchargements')}catch(e){toast(e.message)}})),
-    h('label',{for:'nomsup'},'Pour confirmer, tapez : '+c.nom),i,err,b))}
-liste();
+    h('label',{for:'nomsup'},'Pour confirmer, tapez : '+c.nom),i,err,b)))}
+accueil();
 </script></body></html>

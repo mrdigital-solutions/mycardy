@@ -2,7 +2,7 @@
 // Adresse d'une carte (/#identifiant) ou appli installée : on ouvre la carte. Ne pas retirer, les liens des clientes passent par ici.
 let mesCartes=[];try{mesCartes=JSON.parse(localStorage.getItem('fid-cartes'))||[]}catch{}
 const versCarte=()=>/^#[\w-]{22}$/.test(location.hash)&&(document.documentElement.style.visibility='hidden',location.replace('carte.html'+location.search+location.hash),true);
-versCarte()||(mesCartes.length&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)&&location.replace('carte.html'));
+versCarte()||(!/[?&]pro\b/.test(location.search)&&mesCartes.length&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)&&location.replace('carte.html'));
 addEventListener('hashchange',versCarte);
 </script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mycardy, la carte de fidélité numérique à vos couleurs</title>

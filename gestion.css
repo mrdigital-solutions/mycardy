@@ -1,0 +1,53 @@
+/* Gestion des commerces : écran clair, aux couleurs du site */
+@font-face{font-family:Instrument;src:url(commercants/fonts/instrument-latin.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:Bricolage;src:url(commercants/fonts/bricolage-latin.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--fond:#eef2f8;--profond:#eef2f8;--accent:#1f2f4a;--texte:#1c2840;--sur:#fff;--vif:#1f2f4a;--trait:#d3dbe8;--doux:#fff;--g:#1f2f4a;--gris:#55637c;--police:Instrument,system-ui,sans-serif}
+body{background:#eef2f8;font-family:var(--police)}
+main{max-width:1080px;padding:0 16px 56px}
+h1{font:700 28px/1.15 Bricolage,system-ui,sans-serif;text-align:left;margin:0;overflow-wrap:anywhere}
+h2{font:700 19px/1.3 Bricolage,system-ui,sans-serif;margin:0 0 12px;color:var(--vif)}
+.btn{font:600 16px/1.25 var(--police);min-height:48px;background:#fff;border-color:#c3cede;color:var(--texte)}.btn .ico{width:19px;height:19px}
+.btn.plein{border-color:var(--g);color:#fff}.btn.danger{background:#b3261e;color:#fff;border-color:transparent}.btn.or{background:#e0b35c;border-color:#e0b35c;color:#1c1206}
+@media(hover:hover){.btn:hover{border-color:var(--accent)}.cl:hover{border-color:#9fb0ca}}
+.lien{font:600 16px var(--police)}
+:focus-visible{outline-color:#2f6fe0}
+input,select{font:500 16px var(--police);border-color:#c3cede}label,.lab{font-size:15px}
+.petit{font-size:14.5px;color:var(--gris);opacity:1}.err{color:#a11b14}.err:empty{display:none}
+.carte{background:#fff;border:1px solid #dde4ef;border-radius:20px;padding:20px}
+.act{margin-top:14px}
+#toast{background:#1f2f4a;color:#fff;font-family:var(--police)}
+.haut{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:max(16px,env(safe-area-inset-top)) 0 20px}
+.haut img{width:40px;height:40px;border-radius:11px}.haut .qui{margin-right:auto;font:700 23px/1.1 Bricolage,system-ui,sans-serif;color:var(--vif)}.haut .qui small{display:block;font:500 14px/1.3 var(--police);color:var(--gris)}
+.haut .btn{width:auto;min-height:44px;padding:8px 18px}
+.compte{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.compte button{display:block;text-align:left;border:1.5px solid #dde4ef;border-radius:18px;background:#fff;padding:14px 16px;cursor:pointer;color:var(--gris);font:600 15px/1.2 var(--police)}
+.compte b{display:block;font:700 31px/1.1 Bricolage,system-ui,sans-serif;color:var(--vif);margin-bottom:3px}
+.compte button[aria-pressed=true]{background:#1f2f4a;border-color:#1f2f4a;color:#dbe4f3}.compte button[aria-pressed=true] b{color:#fff}
+.bloc{margin-bottom:26px}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.cl{margin:0;background:#fff;border:1px solid #dde4ef;border-radius:18px;padding:12px 14px;font:400 15px/1.35 var(--police);color:var(--gris);min-width:0}
+.cl b{font:700 17px/1.25 var(--police);color:var(--texte)}.cl .corps{min-width:0;flex:1}.cl .n{font:600 15px var(--police);color:var(--gris)}
+.afaire .corps{color:#75540d;font-weight:600}.afaire .grave .corps{color:#a11b14}
+.vign{flex:none;width:48px;height:48px;border-radius:13px;overflow:hidden;display:grid;place-items:center;border:1px solid #0000001a}.vign img{display:block;width:100%;height:100%;object-fit:contain}.vign svg{display:block;width:26px;height:26px}
+.vign.grande{width:68px;height:68px;border-radius:18px}.vign.grande svg{width:36px;height:36px}
+.etat{display:inline-block;margin-top:3px;font-weight:600;color:#24507f}.etat.abonne{color:#17694a}.etat.fini,.etat.stop{color:#a11b14}.etat.offert{color:#75540d}
+.vide{background:#fff;border:1px dashed #c3cede;border-radius:18px;padding:22px;text-align:center;color:var(--gris)}
+.cherche{position:relative;margin-bottom:16px}.cherche input{min-height:54px;padding-left:50px;border-radius:18px;font-size:17px}.cherche .ico{position:absolute;left:17px;top:16px;width:22px;height:22px;color:var(--gris);pointer-events:none}.cherche .ico svg{display:block}
+.fiche{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}.fiche .cote{display:grid;gap:14px;min-width:0}.fiche .vue{position:sticky;top:16px}
+.tete{display:flex;align-items:center;gap:16px;margin:2px 0 20px}.tete>div:last-child{min-width:0}.tete .etat{font-size:16px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.trio .btn{padding-inline:8px}
+.paire{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.jauge{height:8px;border-radius:4px;background:#e4eaf3;margin:12px 0 4px;overflow:hidden}.jauge i{display:block;height:100%;border-radius:4px;background:#e0b35c}
+.gros{font:700 21px/1.3 Bricolage,system-ui,sans-serif;color:#24507f}.gros.abonne{color:#17694a}.gros.offert{color:#75540d}.gros.fini,.gros.stop{color:#a11b14}
+.rangc{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e6ebf3;font-size:15px;color:var(--gris)}.rangc>span:first-child{min-width:0;flex:1}.rangc b{display:block;font-size:16.5px;color:var(--texte);overflow-wrap:anywhere}.rangc .n{font-weight:700;color:var(--vif);white-space:nowrap}.rangc .cad{color:#75540d;font-weight:600}
+.coord a{color:var(--texte);overflow-wrap:anywhere}
+.mc-details{margin-top:0}
+/* Le même téléphone pour tous : taille fixe, une carte plus longue est réduite pour tenir dedans */
+.vue .mc-tel{width:286px;height:600px;padding-bottom:24px;overflow:hidden}.vue .mc-tel .logo{min-height:112px;display:flex;flex-direction:column;justify-content:flex-end}
+.seul{max-width:480px;margin:0 auto}
+.code{background:#f0f3f9;border-radius:14px;margin-top:12px;font-size:clamp(20px,6vw,27px)}
+@media(max-width:760px){
+ .compte{grid-template-columns:1fr 1fr}.fiche{grid-template-columns:minmax(0,1fr);gap:16px}.fiche .vue{position:static;order:2}.fiche.edition .vue{order:0}.fiche.edition .mc-tel{zoom:.72}
+.haut .btn{flex:1}.haut .qui{flex:1 1 55%}
+}
+@media(max-width:480px){.trio .btn{flex-direction:column;gap:4px;border-radius:16px;padding:10px 4px;font-size:15px}.paire{grid-template-columns:1fr}.haut .btn{padding-inline:12px;white-space:nowrap}.haut .btn:not(.plein){flex:0 0 auto}}
