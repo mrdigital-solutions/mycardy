@@ -5,7 +5,7 @@ const COUL=[['#1f2f4a','#e0b35c','etoile','Votre commerce'],['#f7dfe4','#b03a5b'
 let n=3,q=0,visible=true;
 const poser=neuf=>{const[f,a,m,nom]=COUL[q],clair=lum(f)>.32,k={n,total:10,offerts:n>5?[5]:[],cadeaux:[[5,'une surprise'],[10,'un cadeau au choix']]},s=z.style;
   z.classList.toggle('clair',clair);s.setProperty('--fond',f);s.setProperty('--accent',a);s.setProperty('--texte',clair?'#1d1d1f':'#fff');s.setProperty('--sur',lum(a)>.2?'#1c1206':'#fff');
-  z.replaceChildren(enseigne({nom,motif:m}),h('p',{class:'sc'},'Carte de fidélité'),h('p',{class:'prenom'},'Camille'),h('div',{class:'cadre'},tampons(k,m,neuf),h('p',{class:'info'},phrase(k)),svg(QR('https://mycardy.mrdigitalsolutions.fr/commercants/'),'qr')),h('p',{class:'recu'},n===10?'Carte complète !':'Nouveau tampon !'))};
+  z.replaceChildren(enseigne({nom,motif:m}),h('p',{class:'sc'},'Carte de fidélité'),h('p',{class:'prenom'},'Camille'),h('div',{class:'cadre'},tampons(k,m,neuf),h('p',{class:'info'},phrase(k)),svg(QR('https://mycardy.mrdigitalsolutions.fr/'),'qr')),h('p',{class:'recu'},n===10?'Carte complète !':'Nouveau tampon !'))};
 poser();
 if(!calme){new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(z);setInterval(()=>{if(!visible||document.hidden)return;if(n<10){n++;poser(true)}else{n=1;q=(q+1)%COUL.length;poser(true)}},1700)}
 
