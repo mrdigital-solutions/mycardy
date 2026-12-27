@@ -7,12 +7,14 @@ body{min-height:100dvh;font-family:Montserrat,system-ui,sans-serif;color:var(--t
 main{max-width:480px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 16px 40px}
 .titre{font-family:var(--titre);font-weight:600;color:var(--vif)}
 .logo{text-align:center}.logo img,.logo svg{width:64px;height:64px;object-fit:contain;border-radius:14px;display:block;margin:0 auto 8px;color:var(--accent)}
+.logo img{width:104px;height:104px}
 .logo .a{font-size:27px;letter-spacing:.04em;line-height:1.15;overflow-wrap:anywhere}.elegant .logo .a,.elegant .logo .b{text-transform:uppercase}.logo .b{font-size:14px;letter-spacing:.1em}
 .logo .c{font-size:12px;letter-spacing:.14em;margin-top:6px;opacity:.85}.elegant .logo .c{text-transform:uppercase;font-size:10.5px;letter-spacing:.22em}
 h1{font:600 24px var(--titre);text-align:center;margin:20px 0 2px;color:var(--vif)}.elegant h1.sc{font:400 46px/1.2 'Great Vibes',cursive;margin-top:12px}
 h2{font-size:23px;margin:4px 0 14px;overflow-wrap:anywhere}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:26px;border:1.5px solid var(--trait);background:transparent;color:var(--texte);font:600 15px Montserrat,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;width:100%}
 .btn.plein{background:var(--g);background-origin:border-box;color:var(--sur);border-color:transparent}.btn.wallet{background:#000;color:#fff;border-color:#747775}
+.btn.fb,.btn.insta{color:#fff;border-color:transparent;background:#0866ff}.btn.insta{background:linear-gradient(90deg,#7a35bd,#c02f86 45%,#d92f55 75%,#de4a26);background-origin:border-box}.btn .ico{width:21px;height:21px;flex:none}.btn .ico svg{display:block;width:100%}
 .btn:disabled{opacity:.5}:focus-visible{outline:3px solid var(--texte);outline-offset:2px}
 .lien{background:none;border:0;color:var(--vif);font:600 15px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:12px 4px;cursor:pointer;min-height:44px}
 .carte{border:1.5px solid var(--trait);border-radius:24px;padding:20px 16px;background:color-mix(in srgb,var(--profond) 45%,transparent)}
