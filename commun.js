@@ -41,7 +41,7 @@ function theme(c){
 // Logo affiché à sa vraie forme : marges retirées, taille réglée selon la largeur et la hauteur (--lf, --lr), et plaque derrière s'il se confond avec la carte.
 const _logos=new Map();
 function imageLogo(src,fond){
-  const e=h('img',{alt:''}),cle=src+'|'+fond,poser=v=>{e.style.cssText='--lf:'+v.f+';--lr:'+v.r+(v.plaque?';background:'+v.plaque+';padding:3%':v.net?';border-radius:0':'');e.src=v.url};
+  const e=h('img',{alt:''}),cle=src+'|'+fond,poser=v=>{e.style.cssText='--lf:'+v.f+';--lr:'+v.r+(v.plaque?';background:'+v.plaque+';padding:3%':v.rond?';border-radius:50%':v.net?';border-radius:0':'');e.src=v.url};
   const su=_logos.get(cle);if(su){poser(su);return e}
   e.style.visibility='hidden';formeLogo(src,fond).then(v=>{if(_logos.size>30)_logos.clear();_logos.set(cle,v);poser(v)}).catch(()=>{e.style.cssText='';e.src=src});return e;
 }
@@ -50,17 +50,22 @@ async function formeLogo(src,fond){
   const W=im.naturalWidth,H=im.naturalHeight,c=h('canvas',{width:W,height:H}),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,W,H).data,plein=d[3]>=12;
   let g=W,ht=H,dr=-1,b=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=(j*W+i)*4;if(d[p+3]<12||(plein&&Math.abs(d[p]-d[0])+Math.abs(d[p+1]-d[1])+Math.abs(d[p+2]-d[2])<30))continue;if(i<g)g=i;if(i>dr)dr=i;if(j<ht)ht=j;b=j}
   if(dr<0){g=ht=0;dr=W-1;b=H-1}
-  if(plein){const m=Math.round(Math.min(dr-g,b-ht)*.12)+4;g=Math.max(0,g-m);ht=Math.max(0,ht-m);dr=Math.min(W-1,dr+m);b=Math.min(H-1,b+m)}
+  let rond=false; // logo rond posé sur un carré uni : on ne garde que le rond
+  if(plein&&g>0&&ht>0&&dr<W-1&&b<H-1&&Math.abs((dr-g)/(b-ht)-1)<.06){const X=(g+dr)/2,Y=(ht+b)/2,R=(dr-g+b-ht)/4,uni=(a,k)=>{const i=Math.round(X+Math.cos(a)*R*k),j=Math.round(Y+Math.sin(a)*R*k);if(i<0||j<0||i>=W||j>=H)return true;const p=(j*W+i)*4;return Math.abs(d[p]-d[0])+Math.abs(d[p+1]-d[1])+Math.abs(d[p+2]-d[2])<30};
+    let de=0,ho=0;for(let i=0;i<72;i++){const a=i*Math.PI/36;if(!uni(a,.94))de++;if(uni(a,1.05))ho++}rond=de>66&&ho>68;if(rond){g++;ht++;dr--;b--}}
+  if(plein&&!rond){const m=Math.round(Math.min(dr-g,b-ht)*.12)+4;g=Math.max(0,g-m);ht=Math.max(0,ht-m);dr=Math.min(W-1,dr+m);b=Math.min(H-1,b+m)}
   const l=dr-g+1,t=b-ht+1,r=l/t,o=h('canvas',{width:l,height:t});o.getContext('2d').drawImage(c,g,ht,l,t,0,0,l,t);
   let plaque='';if(!plein&&/^#[\da-f]{6}$/i.test(fond||'')){ // part du dessin qui se confond avec une couleur
     const cache=k=>{const q=[1,3,5].map(i=>parseInt(k.slice(i,i+2),16));let n=0,z=0;for(let p=0;p<d.length;p+=16){if(d[p+3]<128)continue;n++;if(Math.abs(d[p]-q[0])+Math.abs(d[p+1]-q[1])+Math.abs(d[p+2]-q[2])<110)z++}return n?z/n:0};
-    const f=cache(fond);if(f>.3){const[k,v]=['#ffffff','#1d1d1f'].map(k=>[k,cache(k)]).sort((a,b)=>a[1]-b[1])[0];if(v<f-.15)plaque=k}}
-  return{url:o.toDataURL('image/png'),r:+r.toFixed(3),f:+Math.min(Math.sqrt(r),2.5,1.3*r).toFixed(3),plaque,net:!plein};
+    let encre=0;for(let p=3;p<d.length;p+=4)if(d[p]>=128)encre++;
+    const f=cache(fond),bloc=encre>l*t*.65&&f<.95; // logo plein (rond, écusson) avec un dessin visible dedans : pas de plaque
+    if(f>.3&&!bloc){const[k,v]=['#ffffff','#1d1d1f'].map(k=>[k,cache(k)]).sort((a,b)=>a[1]-b[1])[0];if(v<f-.15)plaque=k}}
+  return{url:o.toDataURL('image/png'),r:+r.toFixed(3),f:+Math.min(Math.sqrt(r),2.5,1.3*r).toFixed(3),plaque,net:!plein,rond};
 }
 function enseigne(c){const d=h('div',{class:'logo'});if(c.logo)d.append(imageLogo(c.logo,c.fond));else d.innerHTML=MOTIFS[c.motif]||'';d.append(h('div',{class:'titre a'},c.nom));if(c.sous)d.append(h('div',{class:'titre b'},c.sous));if(c.slogan)d.append(h('div',{class:'c'},c.slogan));return d}
 const pl=(n,m)=>n+' '+m+(n>1?'s':''),dateFr=d=>d?d.split('-').reverse().join('/'):'';
 const aRemettre=c=>c.cadeaux.filter(([a])=>a<=c.n&&!c.offerts.includes(a)),prochain=c=>c.cadeaux.find(([a])=>a>c.n);
-function phrase(c){const g=aRemettre(c);if(g.length)return 'Votre cadeau vous attend : '+g.map(x=>x[1]).join(' et ')+' !';const q=prochain(c);return q?(q[0]-c.n===1?'Plus qu’un tampon':'Plus que '+pl(q[0]-c.n,'tampon'))+' avant votre cadeau : '+q[1]:''}
+function phrase(c){const g=aRemettre(c);if(g.length)return 'Votre cadeau vous attend\u00a0: '+g.map(x=>x[1]).join(' et ')+'\u00a0!';const q=prochain(c);return q?(q[0]-c.n===1?'Plus qu’un tampon':'Plus que '+pl(q[0]-c.n,'tampon'))+' avant votre cadeau\u00a0: '+q[1]:''}
 function tampons(c,motif,neuf){const el=h('div',{class:'tampons',role:'img','aria-label':pl(c.n,'tampon')+' sur '+c.total});for(let i=1;i<=c.total;i++){const cad=c.cadeaux.some(x=>x[0]===i),ok=i<=c.n,d=h('div',{class:'t'+(ok?' ok':'')+(cad?' cadeau':'')+(neuf&&i===c.n?' neuf':'')});if(cad)d.innerHTML=CADEAU;else if(ok)d.innerHTML=MOTIFS[motif];else d.textContent=i;el.append(d)}return el}
 const pied=()=>h('p',{class:'pied'},EDITEUR+'. ',h('a',{href:'mentions.html'},'Mentions légales et données'));
 const adresseCarte=id=>new URL('./',location.href).href.split('#')[0]+'#'+id;
