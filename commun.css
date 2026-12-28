@@ -7,7 +7,7 @@ body{min-height:100dvh;font-family:Montserrat,system-ui,sans-serif;color:var(--t
 main{max-width:480px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 16px 40px}
 .titre{font-family:var(--titre);font-weight:600;color:var(--vif)}
 .logo{text-align:center}.logo img,.logo svg{width:64px;height:64px;object-fit:contain;border-radius:14px;display:block;margin:0 auto 8px;color:var(--accent)}
-.logo img{width:104px;height:104px}
+.logo img{--cote:128px;box-sizing:border-box;width:min(100%,calc(var(--cote)*var(--lf,1)));height:auto;aspect-ratio:var(--lr,1);margin-bottom:12px}
 .logo .a{font-size:27px;letter-spacing:.04em;line-height:1.15;overflow-wrap:anywhere}.elegant .logo .a,.elegant .logo .b{text-transform:uppercase}.logo .b{font-size:14px;letter-spacing:.1em}
 .logo .c{font-size:12px;letter-spacing:.14em;margin-top:6px;opacity:.85}.elegant .logo .c{text-transform:uppercase;font-size:10.5px;letter-spacing:.22em}
 h1{font:600 24px var(--titre);text-align:center;margin:20px 0 2px;color:var(--vif)}.elegant h1.sc{font:400 46px/1.2 'Great Vibes',cursive;margin-top:12px}

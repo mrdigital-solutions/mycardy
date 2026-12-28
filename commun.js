@@ -38,7 +38,26 @@ function theme(c){
   s.setProperty('--fond',c.fond);s.setProperty('--accent',c.accent);s.setProperty('--texte',clair?'#1d1d1f':'#fff');s.setProperty('--sur',lum(c.accent)>.2?'#1c1206':'#fff');lisible(s,c);s.setProperty('--profond',clair?'color-mix(in oklab,var(--fond),#fff 45%)':'color-mix(in oklab,var(--fond),#000 45%)');
   document.body.classList.toggle('elegant',c.style==='elegant');document.querySelector('meta[name=theme-color]')?.setAttribute('content',c.fond);
 }
-function enseigne(c){const d=h('div',{class:'logo'});if(c.logo)d.append(h('img',{src:c.logo,alt:''}));else d.innerHTML=MOTIFS[c.motif]||'';d.append(h('div',{class:'titre a'},c.nom));if(c.sous)d.append(h('div',{class:'titre b'},c.sous));if(c.slogan)d.append(h('div',{class:'c'},c.slogan));return d}
+// Logo affiché à sa vraie forme : marges retirées, taille réglée selon la largeur et la hauteur (--lf, --lr), et plaque derrière s'il se confond avec la carte.
+const _logos=new Map();
+function imageLogo(src,fond){
+  const e=h('img',{alt:''}),cle=src+'|'+fond,poser=v=>{e.style.cssText='--lf:'+v.f+';--lr:'+v.r+(v.plaque?';background:'+v.plaque+';padding:3%':v.net?';border-radius:0':'');e.src=v.url};
+  const su=_logos.get(cle);if(su){poser(su);return e}
+  e.style.visibility='hidden';formeLogo(src,fond).then(v=>{if(_logos.size>30)_logos.clear();_logos.set(cle,v);poser(v)}).catch(()=>{e.style.cssText='';e.src=src});return e;
+}
+async function formeLogo(src,fond){
+  const im=new Image();if(/^http/.test(src))im.crossOrigin='anonymous';im.src=src;await im.decode();
+  const W=im.naturalWidth,H=im.naturalHeight,c=h('canvas',{width:W,height:H}),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,W,H).data,plein=d[3]>=12;
+  let g=W,ht=H,dr=-1,b=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=(j*W+i)*4;if(d[p+3]<12||(plein&&Math.abs(d[p]-d[0])+Math.abs(d[p+1]-d[1])+Math.abs(d[p+2]-d[2])<30))continue;if(i<g)g=i;if(i>dr)dr=i;if(j<ht)ht=j;b=j}
+  if(dr<0){g=ht=0;dr=W-1;b=H-1}
+  if(plein){const m=Math.round(Math.min(dr-g,b-ht)*.12)+4;g=Math.max(0,g-m);ht=Math.max(0,ht-m);dr=Math.min(W-1,dr+m);b=Math.min(H-1,b+m)}
+  const l=dr-g+1,t=b-ht+1,r=l/t,o=h('canvas',{width:l,height:t});o.getContext('2d').drawImage(c,g,ht,l,t,0,0,l,t);
+  let plaque='';if(!plein&&/^#[\da-f]{6}$/i.test(fond||'')){ // part du dessin qui se confond avec une couleur
+    const cache=k=>{const q=[1,3,5].map(i=>parseInt(k.slice(i,i+2),16));let n=0,z=0;for(let p=0;p<d.length;p+=16){if(d[p+3]<128)continue;n++;if(Math.abs(d[p]-q[0])+Math.abs(d[p+1]-q[1])+Math.abs(d[p+2]-q[2])<110)z++}return n?z/n:0};
+    const f=cache(fond);if(f>.3){const[k,v]=['#ffffff','#1d1d1f'].map(k=>[k,cache(k)]).sort((a,b)=>a[1]-b[1])[0];if(v<f-.15)plaque=k}}
+  return{url:o.toDataURL('image/png'),r:+r.toFixed(3),f:+Math.min(Math.sqrt(r),2.5,1.3*r).toFixed(3),plaque,net:!plein};
+}
+function enseigne(c){const d=h('div',{class:'logo'});if(c.logo)d.append(imageLogo(c.logo,c.fond));else d.innerHTML=MOTIFS[c.motif]||'';d.append(h('div',{class:'titre a'},c.nom));if(c.sous)d.append(h('div',{class:'titre b'},c.sous));if(c.slogan)d.append(h('div',{class:'c'},c.slogan));return d}
 const pl=(n,m)=>n+' '+m+(n>1?'s':''),dateFr=d=>d?d.split('-').reverse().join('/'):'';
 const aRemettre=c=>c.cadeaux.filter(([a])=>a<=c.n&&!c.offerts.includes(a)),prochain=c=>c.cadeaux.find(([a])=>a>c.n);
 function phrase(c){const g=aRemettre(c);if(g.length)return 'Votre cadeau vous attend : '+g.map(x=>x[1]).join(' et ')+' !';const q=prochain(c);return q?(q[0]-c.n===1?'Plus qu’un tampon':'Plus que '+pl(q[0]-c.n,'tampon'))+' avant votre cadeau : '+q[1]:''}
@@ -54,7 +73,7 @@ async function logoCarre(f){
   let g=w,b=0,dr=-1,ht=t;for(let j=0;j<t;j++)for(let i=0;i<w;i++)if(!vide((j*w+i)*4)){if(i<g)g=i;if(i>dr)dr=i;if(j<ht)ht=j;b=j}
   if(dr<0){g=ht=0;dr=w-1;b=t-1}
   const lw=dr-g+1,lh=b-ht+1,plein=d[3]>=12;
-  for(const n of[320,240,160]){const[c,y]=toile(n,n);if(plein){y.fillStyle=`rgb(${d[0]},${d[1]},${d[2]})`;y.fillRect(0,0,n,n)}const k=n*(plein&&(lw<w||lh<t)?.86:1),s=Math.min(k/lw,k/lh);y.imageSmoothingQuality='high';y.drawImage(a,g,ht,lw,lh,(n-lw*s)/2,(n-lh*s)/2,lw*s,lh*s);const r=c.toDataURL('image/png');if(r.length<390000)return r}
+  for(const n of[640,480,320,240,160]){const[c,y]=toile(n,n);if(plein){y.fillStyle=`rgb(${d[0]},${d[1]},${d[2]})`;y.fillRect(0,0,n,n)}const k=n*(plein&&(lw<w||lh<t)?.86:1),s=Math.min(k/lw,k/lh);y.imageSmoothingQuality='high';y.drawImage(a,g,ht,lw,lh,(n-lw*s)/2,(n-lh*s)/2,lw*s,lh*s);const r=c.toDataURL('image/png');if(r.length<390000)return r}
 }
 // Couleurs de carte tirées du logo : un fond qui s'accorde avec lui et des tampons toujours lisibles
 const contraste=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};

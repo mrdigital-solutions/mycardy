@@ -245,7 +245,7 @@ function dessin(neuf){
   const e=$('tel'),clair=lum(c.fond)>.32,s=e.style;e.className='tel'+(clair?' clair':'')+(c.style==='elegant'?' elegant':'');
   s.setProperty('--fond',c.fond);s.setProperty('--accent',c.accent);s.setProperty('--texte',clair?'#1d1d1f':'#fff');s.setProperty('--sur',lum(c.accent)>.2?'#1c1206':'#fff');lisible(s,c);
   const fini=k.n>=k.total,av=document.activeElement?.classList.contains('tampon');
-  e.replaceChildren(enseigne({nom:$('nom').value.trim()||'Votre commerce',motif:c.motif,logo}),h('p',{class:'sc'},'Carte de fidélité'),h('p',{class:'prenom'},'Camille'),...(condition.value.trim()?[h('p',{class:'regle-carte'},condition.value.trim())]:[]),h('div',{class:'cadre'},tampons(k,c.motif,neuf),h('p',{class:'info','aria-live':'polite'},phrase(k)),gain&&!fini&&h('p',{class:'etape-suivante'},'Prochain cadeau au '+rang(prochain(k)[0])+' tampon · '+prochain(k)[1]),svg(QR('https://mycardy.mrdigitalsolutions.fr/'),'qr')),
+  e.replaceChildren(enseigne({nom:$('nom').value.trim()||'Votre commerce',motif:c.motif,logo,fond:c.fond}),h('p',{class:'sc'},'Carte de fidélité'),h('p',{class:'prenom'},'Camille'),...(condition.value.trim()?[h('p',{class:'regle-carte'},condition.value.trim())]:[]),h('div',{class:'cadre'},tampons(k,c.motif,neuf),h('p',{class:'info','aria-live':'polite'},phrase(k)),gain&&!fini&&h('p',{class:'etape-suivante'},'Prochain cadeau au '+rang(prochain(k)[0])+' tampon · '+prochain(k)[1]),svg(QR('https://mycardy.mrdigitalsolutions.fr/'),'qr')),
     h('button',{class:'tampon',type:'button',onclick:()=>{k.n=fini?0:k.n+1;dessin(true)}},fini?'Recommencer':'Ajouter un tampon'),h('small',{},fini?'Exemple de récompense':'Exemple · '+k.n+' sur '+k.total));
   if(gain&&typeof ouvrirCadeau==='function'){
     const rejouer=()=>ouvrirCadeau(e.querySelector('.tampons'),[gain[1]]);
@@ -463,7 +463,7 @@ formulaire.addEventListener('submit',async e=>{
 const VIDE='<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 18 5.5-5 3.5 3 3-2.5 4.5 4"/></svg>';
 function passage(){
   $('passage').classList.toggle('vide',!logo);
-  for(const z of [$('p-logo'),$('p-mini')])logo?z.replaceChildren(h('img',{src:logo,alt:''})):z.innerHTML=VIDE;
+  for(const z of [$('p-logo'),$('p-mini')])logo?z.replaceChildren(z.id==='p-logo'?imageLogo(logo):h('img',{src:logo,alt:''})):z.innerHTML=VIDE;
   $('passage').style.setProperty('--f',logo?c.fond:'#e6e9ef');$('passage').style.setProperty('--a',logo?c.accent:'#b4bccb');
 }
 function animerPassage(){

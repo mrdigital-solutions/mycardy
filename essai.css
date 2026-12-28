@@ -4,7 +4,7 @@
 .mc-tel::after{content:'';position:absolute;bottom:9px;left:50%;width:88px;height:4px;margin-left:-44px;border-radius:2px;background:var(--texte);opacity:.55}
 .mc-tel p{margin:0}
 .mc-tel .logo{margin:0;padding:0}
-.mc-tel .logo img{display:block;width:76px;height:76px;object-fit:contain;border-radius:14px;margin:0 auto 6px}
+.mc-tel .logo img{--cote:92px;display:block;box-sizing:border-box;width:min(100%,calc(var(--cote)*var(--lf,1)));height:auto;aspect-ratio:var(--lr,1);object-fit:contain;border-radius:14px;margin:0 auto 6px}
 .mc-tel .logo svg{display:block;width:42px;height:42px;margin:0 auto 6px;color:var(--accent)}
 .mc-tel .logo .titre{font:600 20px/1.15 var(--titre);letter-spacing:.03em;color:var(--vif)}
 .mc-tel.elegant .logo .titre{text-transform:uppercase;font-size:18px}
